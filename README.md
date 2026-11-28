@@ -1,6 +1,70 @@
+<div align="center">
+
 # VibesCode-Math
 
-Machine-checked results in number theory. Every claim here comes with something you can rerun: a Lean 4 proof checked by the kernel, or an exact computation with its code and log. Each result says exactly what is proved, what is only computed, and what stays open.
+**Open problems in number theory and combinatorics, worked on with AI and checked by machines that can't be fooled.**
+
+[![Results](https://img.shields.io/badge/results-23-2ea44f)](#results-at-a-glance)
+[![Lean 4](https://img.shields.io/badge/Lean_4-v4.33.1-4051b5)](lean-toolchain)
+[![Mathlib](https://img.shields.io/badge/Mathlib-v4.33.1-4051b5)](lake-manifest.json)
+[![Palomar](https://img.shields.io/badge/Palomar_registry-4_entries-8250df)](#registered-proofs)
+[![AI-assisted](https://img.shields.io/badge/AI--assisted-Claude-d97757)](#whos-behind-this)
+[![License](https://img.shields.io/badge/license-Apache--2.0-lightgrey)](LICENSE)
+
+</div>
+
+Every result here comes with something you can rerun yourself: a Lean 4 proof that the proof checker accepts, or an exact computation with its code and its log. Each one says plainly what is proved, what is only computed, and what is still open.
+
+> [!NOTE]
+> **A question we keep asking.** What if hard problems give way faster when you look at the whole sea before picking a spot to fish? Let an AI cast many lines, many different ways of seeing the problem. Then let a checker that can't be fooled decide which catch is real. You don't have to land every fish. You just have to make the next good cast. Every result below is a cast that held up.
+
+```mermaid
+flowchart LR
+    A["The whole picture"] --> B["Many ways of seeing it"]
+    B --> C{"A checker that can't be fooled"}
+    C -- holds up --> D["Published here, with code"]
+    C -- doesn't --> B
+```
+
+## How to read the labels
+
+| Label | What it means |
+| --- | --- |
+| ✅ **Proved** | A Lean 4 proof the kernel accepts, with no `sorry` and no extra axioms. Some results also use an exact search, or take a published theorem as a visible hypothesis. |
+| 🧾 **Certified computation** | A finite computation whose answer comes with a certificate that an independent checker verified. |
+| 🔢 **Computed** | Exact arithmetic with the code, the command and the log, cross-checked by independent programs. Not formally verified. |
+| 🔍 **Search bound** | Nothing was found up to a stated size. That is evidence, not a proof, and the problem stays open. |
+| 🧩 **Partial** | Some cases are settled; the full question stays open. |
+
+## Results at a glance
+
+| Result | In plain words | Kind | Registry |
+| --- | --- | --- | --- |
+| [Explicit Ono Corollary 1.2](tan-arctan-explicit/RESULT.md) | tan(arctan 1 + ⋯ + arctan n) is never a whole number for n ≥ 5, outside a known exceptional set. Ono proved it from some unstated n₀ on; we pin n₀ = 5. | ✅ Proved (Lean) | [000015](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000015) |
+| [Erdős 707, Mueller's sets](erdos-707/RESULT.md) | Two small sets of numbers can't sit inside a perfect difference set of even order. Includes Hall's multiplier theorem in Lean. | ✅ Proved (Lean), partial | [000018](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000018) |
+| [Huber's Sidon problem](huber-sidon/RESULT.md) | Among the multinomial coefficients, the largest set with all pairwise sums different has size 83, 96 and 119 for n = 16, 17, 18. | 🧾 Certified computation |  |
+| [Crystal uniqueness](crystal-uniqueness/RESULT.md) | Three results that rule out a number being a "crystal" in two places, for the cases stated. | 🧩 Partial |  |
+| [OEIS A135508](oeis-a135508/RESULT.md) | McEachen's conjecture holds for an infinite family of primes, and for every prime below 160,000. | ✅ Proved (Lean), partial | [000086](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000086) |
+| [Sorting networks](sorting-network-size/RESULT.md) | A known 1972 lower bound on how many comparisons a sorting network needs, now checked in Lean. | ✅ Proved (Lean), known theorem | [000100](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000100) |
+| [OEIS A245212](oeis-a245212/RESULT.md) | A conjecture about σ(n), proved when the odd part of n has no repeated prime factor. | ✅ Proved (Lean), partial |  |
+| [OEIS A120121–A120123](oeis-a120121/RESULT.md) | 139968 really is the largest term, in all three entries. | ✅ Proved + exact search |  |
+| [OEIS A379397–A379400](oeis-a379397/RESULT.md) | Numbers with exactly 2 to 5 ways of being written as nine cubes: the lists are complete. | ✅ Proved + exact search |  |
+| [OEIS A066494 / A066516](oeis-a066494/RESULT.md) | Both lists are complete, with no Riemann hypothesis needed. | ✅ Proved + exact search |  |
+| [OEIS A058627](oeis-a058627/RESULT.md) | The 15 known numbers with φ(n) = product of digits are all of them. | 🔢 Computed, complete list |  |
+| [Covering array CA(179; 3, 39, 4)](covering-array-ca179/RESULT.md) | A test plan one run shorter than the best known (179 instead of 180). | 🔢 Verified array |  |
+| [Covering array CA(216; 3, 11, 5)](covering-array-ca216/RESULT.md) | A test plan with 216 runs, shorter than the 218 we found published. | 🔢 Verified array |  |
+| [OEIS A392801 / A262783](oeis-a392801/RESULT.md) | The 14th term, past a bound that stood since 2018. | 🔢 Computed |  |
+| [OEIS A073614](oeis-a073614/RESULT.md) | Two new terms, a(23) and a(24), and nothing else up to 10^13. | 🔢 Computed |  |
+| [OEIS A263546](oeis-prime-index-sums/RESULT.md) | Thirteen new terms, complete up to all primes below 10^13. | 🔢 Computed |  |
+| [OEIS A263076](oeis-prime-index-sums/RESULT.md) | Two new terms, complete up to π(10^13). | 🔢 Computed |  |
+| [OEIS A153022](oeis-prime-index-sums/RESULT.md) | As we read the definition, three listed terms don't fit it; the true next term is 41425567038. | 🔢 Computed |  |
+| [Sun's p + 2^x + 47·2^y](sun-p-2x-k2y/RESULT.md) | Exactly 143 exceptions below 10^10, where one was known. | 🔢 Computed |  |
+| [OEIS A224241](oeis-a224241/RESULT.md) | Three new terms below 1.4·10^12. | 🔢 Computed |  |
+| [OEIS A226472](oeis-a226472/RESULT.md) | Three new terms below 10^11. | 🔢 Computed |  |
+| [Erdős 261(ii)](erdos-261/RESULT.md) | Holds for every n up to a million. | 🔍 Search bound |  |
+| [Erdős 686 and 677](erdos-686-677/RESULT.md) | No solutions up to 10^1000 (686, N = 4 and 25) and 10^100 (677) for the ranges stated. | 🔍 Search bound |  |
+
+The exact claims, with every caveat and credit, are in [Full claims](#full-claims) below and in each result's own write-up.
 
 ## Headline result
 
@@ -14,11 +78,21 @@ What it does not do: it does not settle the Amdeberhan–Medina–Moll conjectur
 
 Details: [`tan-arctan-explicit/RESULT.md`](tan-arctan-explicit/RESULT.md).
 
-## All results
+## Registered proofs
 
-This list grows as new results pass their checks. Each one states exactly what it covers.
+Four results are also packaged on their own and registered in the [Palomar registry](https://palomar-registry.org), which rechecks each Lean proof against its stated challenge:
 
-### Main results
+| Entry | Result | Package |
+| --- | --- | --- |
+| [PALOMAR-2026-11-27-000015](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000015) | Explicit Ono Corollary 1.2 | [`palomar/tan-arctan-explicit/`](palomar/tan-arctan-explicit/) |
+| [PALOMAR-2026-11-27-000018](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000018) | Erdős 707, Mueller's sets | [`palomar/erdos707-mueller-sets/`](palomar/erdos707-mueller-sets/) |
+| [PALOMAR-2026-11-28-000086](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000086) | OEIS A135508, partial | [`palomar/a135508-partial/`](palomar/a135508-partial/) |
+| [PALOMAR-2026-11-28-000100](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000100) | Sorting networks, Van Voorhis's recurrence | [`palomar/sorting-network-size/`](palomar/sorting-network-size/) |
+
+## Full claims
+
+<details>
+<summary><b>Main results</b> (4)</summary>
 
 | Result | Claim | Status |
 | --- | --- | --- |
@@ -29,7 +103,10 @@ This list grows as new results pass their checks. Each one states exactly what i
 
 Supporting computation for the tangent theorem: an [exact check](tan-arctan-sum/RESULT.md) that tan(arctan 1 + ⋯ + arctan n) is not an integer for every 5 ≤ n ≤ 1.2·10⁸. It covers the members of E in that range, which the theorem leaves aside, including the twelve cases of Ono's Remark 3.3. The conjecture itself stays open.
 
-### Smaller results
+</details>
+
+<details>
+<summary><b>Smaller results</b> (19)</summary>
 
 | Result | Claim | Status |
 | --- | --- | --- |
@@ -53,7 +130,9 @@ Supporting computation for the tangent theorem: an [exact check](tan-arctan-sum/
 | [OEIS A073614, m·(prime(m)+1) a square](oeis-a073614/RESULT.md) | a(23) = 55185648700 (prime(m) = 1489415921531, m·(p+1) = 286695629220²), found by exhaustive search with independent programs. It extends the 2010 bound a(23) > π(10^12) (Donovan Johnson). Three sieves with no shared code cover the gap from a(22), and π(p) = m is confirmed by primecount with two algorithms. Also a(24) = 332955594488 (prime(m) = 9607832872831, m·(p+1) = 1788569737504²), and no further term with prime(m) ≤ 10^13, so a(25) > π(10^13). Found by exhaustive search with independent programs (computer-assisted). | **Computed**: exact arithmetic, primality by three methods, three independent scans, computer-assisted; **not formally verified**. |
 | [Sorting networks, Van Voorhis's recurrence](sorting-network-size/RESULT.md) | A Lean 4 formalization of Van Voorhis's 1972 recurrence for the size of sorting networks: s(n) ≥ s(n−1) + ⌈log₂ n⌉, where s(n) is the minimum number of comparators in a sorting network on n inputs. Combined with Harder's verified value s(11) = 35 (given as an explicit hypothesis), it yields the lower bounds s(12) ≥ 39, …, s(32) ≥ 135 listed in Dobbelaere's table. This is a formalization of a known theorem; it gives no new bound. We found no earlier formal proof of this recurrence. | **Proved** in Lean 4 + Mathlib (standard axioms); s(11) ≥ 35 is an explicit hypothesis. |
 
-### What each result cost to find
+</details>
+
+## What each result cost to find
 
 Measured usage of the Claude sessions that worked on each result, including dead ends and checks. Shared work, such as rechecking every result, searching for problems and preparing this repository, is listed separately in [TOKENS.md](TOKENS.md), which also says exactly what each number covers.
 
@@ -80,7 +159,26 @@ Each cell is tokens processed, with the output tokens (written by the model, rea
 
 One session found A226472, A073614, A392801/A262783 and A224241 and also worked on other problems that gave no result here, so that figure is shared and covers the whole session. The same holds for the Sun row, whose session also tested other OEIS claims, and the A263546/A263076/A153022 row, whose session also scanned other entries with no result here (see [TOKENS.md](TOKENS.md)).
 
-## Layout
+## Check it yourself
+
+Toolchain: Lean 4 v4.33.1, Mathlib v4.33.1, formal-conjectures at commit `9097e2f`. All three are pinned in `lean-toolchain`, `lakefile.toml` and `lake-manifest.json`.
+
+```bash
+git clone https://github.com/VibesCode/VibesCode-Math && cd VibesCode-Math
+lake exe cache get   # download the Mathlib build cache
+lake build
+```
+
+`lake build` prints the axioms of each result's `Verify.lean` check, and every one should read `[propext, Classical.choice, Quot.sound]`. The only `sorry`s are in the `Challenge.lean` files, which hold the statements on their own. Some results take cited theorems as explicit hypotheses of the Lean statement (Dickson's theorem for A379397–A379400; Dusart's and Rosser–Schoenfeld's bounds for A066494/A066516). Those hypotheses are visible in the statements and are not axioms.
+
+Memory: the A135508 proof has the Lean kernel check a finite table, which needs about 10 GB of free memory. Everything else builds in ordinary memory.
+
+The four [registered proofs](#registered-proofs) are also packaged on their own under [`palomar/`](palomar/). Each package uses Lean v4.35.0 and Mathlib only, with any formal-conjectures definitions copied in verbatim, and is checked with `lake comparator` (see its README). Each is a separate Lake project from the one at the repository root.
+
+To rerun the computations as well, run `bash check.sh`. It needs a C compiler and Python 3. The crystal box programs take longer and are run separately (see [`crystal-uniqueness/RESULT.md`](crystal-uniqueness/RESULT.md)); they need mpmath and python-flint.
+
+<details>
+<summary><b>Repository layout</b></summary>
 
 ```
 VibesCodeMath/TanArctanExplicit/
@@ -121,32 +219,13 @@ covering-array-ca216/  the array CA(216; 3, 11, 5), its hash, two standalone che
 check.sh               reruns everything
 TOKENS.md              measured token usage and models for each result
 palomar/tan-arctan-explicit/   the headline theorem as a standalone package for the Palomar registry
-palomar/erdos707-mueller-sets/  the Erdős 707 result as a standalone package for the Palomar registry
-                               (both: Lean v4.35.0, Mathlib only, checked with Comparator)
+palomar/erdos707-mueller-sets/  the Erdős 707 result, the same way
+palomar/a135508-partial/       the A135508 partial result, the same way
+palomar/sorting-network-size/  the sorting-network recurrence, the same way
+                               (all four: Lean v4.35.0, Mathlib only, checked with Comparator)
 ```
 
-## Build and check
-
-Toolchain: Lean 4 v4.33.1, Mathlib v4.33.1, formal-conjectures at commit `9097e2f`. All three are pinned in `lean-toolchain`, `lakefile.toml` and `lake-manifest.json`.
-
-```bash
-git clone https://github.com/VibesCode/VibesCode-Math && cd VibesCode-Math
-lake exe cache get   # download the Mathlib build cache
-lake build
-```
-
-`lake build` prints the axioms of each result's `Verify.lean` check, and every one should read `[propext, Classical.choice, Quot.sound]`. The only `sorry`s are in the `Challenge.lean` files, which hold the statements on their own. Some results take cited theorems as explicit hypotheses of the Lean statement (Dickson's theorem for A379397–A379400; Dusart's and Rosser–Schoenfeld's bounds for A066494/A066516). Those hypotheses are visible in the statements and are not axioms.
-
-Memory: the A135508 proof has the Lean kernel check a finite table, which needs about 10 GB of free memory. Everything else builds in ordinary memory.
-
-The headline theorem and the Erdős 707 result are also packaged on their own, in [`palomar/tan-arctan-explicit/`](palomar/tan-arctan-explicit/README.md) and [`palomar/erdos707-mueller-sets/`](palomar/erdos707-mueller-sets/README.md). Each package uses Lean v4.35.0 and Mathlib only, with formal-conjectures' definitions copied in verbatim, and is checked with `lake comparator` (see its README). Each is a separate Lake project from the one at the repository root.
-
-To rerun the computations as well, run `bash check.sh`. It needs a C compiler and Python 3. The crystal box programs take longer and are run separately (see [`crystal-uniqueness/RESULT.md`](crystal-uniqueness/RESULT.md)); they need mpmath and python-flint.
-
-## What counts as a result here
-
-- **Proved** means a Lean 4 proof that the kernel accepts. It has no `sorry`, adds no axioms, and `#print axioms` shows nothing beyond `propext`, `Classical.choice` and `Quot.sound`.
-- **Computed** means exact integer or modular arithmetic, with the code, the command and the log, cross-checked against an independent method.
+</details>
 
 ## Who's behind this
 
