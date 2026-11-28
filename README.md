@@ -16,15 +16,7 @@
 Every result here comes with something you can rerun yourself: a Lean 4 proof that the proof checker accepts, or an exact computation with its code and its log. Each one says plainly what is proved, what is only computed, and what is still open.
 
 > [!NOTE]
-> **A question we keep asking.** What if hard problems give way faster when you look at the whole sea before picking a spot to fish? Let an AI cast many lines, many different ways of seeing the problem. Then let a checker that can't be fooled decide which catch is real. You don't have to land every fish. You just have to make the next good cast. Every result below is a cast that held up.
-
-```mermaid
-flowchart LR
-    A["The whole picture"] --> B["Many ways of seeing it"]
-    B --> C{"A checker that can't be fooled"}
-    C -- holds up --> D["Published here, with code"]
-    C -- doesn't --> B
-```
+> **What if** the hardest problems give way when you stop staring at the wall and look at the whole picture first?
 
 ## How to read the labels
 
