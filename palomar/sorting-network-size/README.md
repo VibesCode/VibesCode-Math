@@ -25,7 +25,7 @@ Feed the network an input whose minimum sits on one wire and follow that minimum
 
 ## Checking
 
-`Challenge.lean` holds the definitions and the statements; `Solution.lean` holds the same definitions and the proofs. `scripts/verify-comparator.sh` runs `lake comparator` with the kernels bundled in the Lean toolchain (Lean, NanoDa and con-ron), as Palomar does.
+`Challenge.lean` holds the definitions and the statements; `Solution.lean` holds the same definitions and the proofs. `scripts/verify-comparator.sh` is a supplementary local check: it runs `lake comparator` with the kernels bundled in the Lean toolchain (Lean, NanoDa and con-ron). Palomar's own check uses its pinned kernel releases and its own protected Comparator configuration.
 
 ## Credits
 

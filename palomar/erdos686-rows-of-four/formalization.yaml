@@ -34,8 +34,11 @@ sources:
         role: "problem-proposer"
     id: "https://www.erdosproblems.com/686"
     type: "web discussion"
-    relationship: "independently-proves"
-    note: "Proves the special case k = 4 with N a square between 4 and 81; the problem in general is open."
+    relationship: "other"
+    note: >-
+      Source of the open general question. This package proves only one special case (k = 4, N a
+      square from 4 to 81); it does not prove Erdős Problem 686. Earlier Lean proofs of the cases
+      N = 4 and N = 25 are listed under related formalizations.
     author_endorsement: "not-contacted"
   - title: "formal-conjectures: FormalConjectures/ErdosProblems/686.lean"
     authors:

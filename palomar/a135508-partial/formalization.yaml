@@ -32,11 +32,11 @@ sources:
         role: "problem-proposer (conjecture, Sep 26 2025)"
     id: "https://oeis.org/A135508"
     type: "web discussion"
-    relationship: "independently-proves"
+    relationship: "other"
     note: >-
       Sequence authored by Benoit Cloitre (Feb 09 2008); published in the OEIS by The OEIS
-      Foundation. Proves the conjectured identity for the primes stated in the two theorems, not
-      in general.
+      Foundation. Source of the conjecture. This package proves it only for the primes stated in the
+      two theorems, not in general.
     author_endorsement: "not-contacted"
   - title: "Primes in LCM recurrences"
     authors:
