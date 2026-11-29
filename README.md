@@ -4,7 +4,7 @@
 
 **Open problems in number theory and combinatorics, worked on with AI and checked by machines that can't be fooled.**
 
-[![Results](https://img.shields.io/badge/results-28-2ea44f)](#results-at-a-glance)
+[![Results](https://img.shields.io/badge/results-31-2ea44f)](#results-at-a-glance)
 [![check](https://github.com/VibesCode/VibesCode-Math/actions/workflows/check.yml/badge.svg)](https://github.com/VibesCode/VibesCode-Math/actions/workflows/check.yml)
 [![Lean 4](https://img.shields.io/badge/Lean_4-v4.33.1-4051b5)](lean-toolchain)
 [![Mathlib](https://img.shields.io/badge/Mathlib-v4.33.1-4051b5)](lake-manifest.json)
@@ -61,9 +61,12 @@ Every result here comes with something you can rerun yourself: a Lean 4 proof th
 | [Erdős 137, k = 4 and 5](erdos-137/RESULT.md) | No product of 4 or 5 consecutive integers up to 10^18 is powerful. | 🔍 Search bound |  |
 | [Erdős 931](erdos-931/RESULT.md) | The complete table, 257 pairs, of runs of consecutive integers whose products share the same primes, inside the stated bounds. | 🔢 Computed |  |
 | [Erdős 913 / OEIS A359747](erdos-913/RESULT.md) | Every term up to 10^16, 2,099,547 in all, where the longest list before had 1,149. | 🔢 Computed |  |
+| [Erdős 686, least square for rows of four](erdos-686-least-square/RESULT.md) | For rows of four, the smallest square ratio is 2378²: no smaller square works, now proved in Lean. | ✅ Proved (Lean), partial |  |
+| [Erdős 1056, k up to 13](erdos-1056/RESULT.md) | The formal statement holds for every k from 2 to 13; k = 13 is new in Lean. | ✅ Proved (Lean), partial |  |
+| [Erdős 340, greedy Sidon data](erdos-340-greedy-sidon/RESULT.md) | The first 128 terms and every difference up to 165, checked in Lean without native code. | ✅ Proved (Lean), data check |  |
 
 <!-- wins-count -->
-**28 results so far**, the latest on 2026-11-29. Every one, by date, is in [WINS.md](WINS.md).
+**31 results so far**, the latest on 2026-11-29. Every one, by date, is in [WINS.md](WINS.md).
 <!-- /wins-count -->
 
 The exact claims, with every caveat and credit, are in [Full claims](#full-claims) below and in each result's own write-up.
@@ -108,7 +111,7 @@ Supporting computation for the tangent theorem: an [exact check](tan-arctan-sum/
 </details>
 
 <details>
-<summary><b>Smaller results</b> (24)</summary>
+<summary><b>Smaller results</b> (27)</summary>
 
 | Result | Claim | Status |
 | --- | --- | --- |
@@ -127,6 +130,9 @@ Supporting computation for the tangent theorem: an [exact check](tan-arctan-sum/
 | [Erdős Problem 137, k = 4 and 5](erdos-137/RESULT.md) | No product of 4 or 5 consecutive positive integers with largest factor at most 10^18 is powerful. Up to 10^18, the only run of four consecutive integers in which every prime ≥ 5 appears at least squared is 1, 2, 3, 4. A search for k = 3 was done by others (twinkevangelism/erdos-137-formal-search). Erdős 137 remains open. | **Search bound**: two independent exact programs, computer-assisted; **not formally verified**; not a proof. |
 | [Erdős Problem 931, runs with equal prime sets](erdos-931/RESULT.md) | For 3 ≤ k2 ≤ k1 ≤ 12, n1 ≤ 10^7 and n1 + k1 ≤ n2 ≤ 1.1·10^8, there are exactly 257 pairs of runs (n1+1..n1+k1) and (n2+1..n2+k2) whose products have the same set of prime factors. All have n1 ≤ 2649, and the largest n2 is 893,023. For (4, 3) the count of 26 agrees with a count posted on the Erdős problems forum (12 Mar 2026). Erdős 931 remains open. | **Computed**: two independent exact programs, computer-assisted; **not formally verified**; not a proof. |
 | [Erdős Problem 913, OEIS A359747 to 10^16](erdos-913/RESULT.md) | There are exactly 2,099,547 numbers n ≤ 10^16 for which all exponents in the prime factorisation of n(n+1) are distinct (OEIS A359747). The first 1000 agree with the OEIS b-file; an earlier scan to 5·10^7 (przchojecki/agentic-erdos) found 1149, as we do. Consistent with infinitely many terms; Erdős 913 remains open. | **Computed**: two independent exact programs, computer-assisted; **not formally verified**; not a proof. |
+| [Erdős Problem 686, least square for rows of four](erdos-686-least-square/RESULT.md) | For products of four consecutive integers, the least square N = s² > 1 that is a ratio (m+1)…(m+4)/((n+1)…(n+4)) with m ≥ n+4 is 2378² (n = 32, m = 1679). The example 2378² was found by vilc on the Erdős problems forum (thread 686, March 2026); what is new is the proof that no smaller square works. Erdős 686 remains open. | **Proved** in Lean 4 + Mathlib, standard axioms only, no `native_decide`; partial |
+| [Erdős Problem 1056, 2 ≤ k ≤ 13](erdos-1056/RESULT.md) | The formal-conjectures statement of Erdős 1056 for every 2 ≤ k ≤ 13, with the witness prime 2374649 from OEIS A060427 (Earls; Andersen). k ≤ 12 was already in Lean (lefttosolve2/open-math-agents); the new case is k = 13. Erdős 1056 remains open. | **Proved** in Lean 4 + Mathlib, standard axioms only, no `native_decide`; partial |
+| [Erdős Problem 340, greedy Sidon sequence](erdos-340-greedy-sidon/RESULT.md) | The formal-conjectures greedy Sidon sequence starts with the first 128 terms of OEIS A005282, and every d ≤ 165 outside the first 18 terms of OEIS A080200 is a difference of two terms (including d = 22). The data are from A005282 and A080200; what is new is only a native-code-free Lean check. Erdős 340 remains open. | **Proved** in Lean 4 + Mathlib, standard axioms only, no `native_decide`; a check of known data |
 | [OEIS A392801 and A262783, square sums of squarefree numbers](oeis-a392801/RESULT.md) | A392801(14) = 65200913918 and A262783(14) = 3496438273878606471921 = 59130688089² (the sum of the squarefree numbers up to 107251204785). This is the first term beyond Resta's 2018 bound a(14) > 3·10^21, found by exhaustive search with independent programs and confirmed by an exact Möbius formula. Sequences by G. Martínez and M. Marcus; earlier terms by Eldar and Resta. No claim beyond x = 1.1·10^11. | **Computed**: exact closed-form check plus three independent exhaustive scans, computer-assisted; **not formally verified**. |
 | [OEIS A263546, j divides p₂ + p₄ + … + p₂ⱼ](oeis-prime-index-sums/RESULT.md) | Thirteen further terms of A263546 (275164386, 508494896, 522696353, 1487052875, 2995727915, 3070481703, 6925423062, 7161822550, 7631924173, 29158504547, 61241028049, 92197136467, 100242148211). These are all terms with j ≤ 173032768419 (all primes up to 10^13), by exhaustive search with independent programs (computer-assisted). Entry by Alkan (2015). | **Computed**: three exhaustive scans plus fixed-target checks, computer-assisted; **not formally verified**. |
 | [OEIS A263076, (p₁ + … + pₙ)/n has fractional part 1/2](oeis-prime-index-sums/RESULT.md) | Two further terms of A263076, 1528366198 and 96227062386. These are all terms with n ≤ π(10^13) = 346065536839, by exhaustive search with independent programs (computer-assisted). | **Computed**: two full exhaustive scans plus a third on the hit chunks, computer-assisted; **not formally verified**. |
@@ -165,6 +171,7 @@ Each cell is tokens processed, with the output tokens (written by the model, rea
 | Erdős 686, rows of four | **6.8M** (36k out) | 6.6M (36k out) | 0.2M (1k out) | not used | not used |
 | Erdős 686 and 677 search bounds | **13.0M** (87k out) | 10.9M (70k out) | 2.1M (16k out) | <0.1M (1k out) | not used |
 | Erdős 938, 137 (k = 4, 5), 931 and 913 | **36.1M** (181k out) | 30.0M (126k out) | 6.0M (50k out) | 0.1M (5k out) | not used |
+| Erdős 686 least square, 1056 (k ≤ 13) and 340 | **40.4M** (142k out) | 39.0M (130k out) | 1.4M (12k out) | not used | not used |
 
 One session found A226472, A073614, A392801/A262783 and A224241 and also worked on other problems that gave no result here, so that figure is shared and covers the whole session. The same holds for the Sun row, whose session also tested other OEIS claims, and the A263546/A263076/A153022 row, whose session also scanned other entries with no result here (see [TOKENS.md](TOKENS.md)).
 
@@ -223,6 +230,12 @@ erdos-938/             write-up, two enumerations, a separate per-progression ch
 erdos-137/             write-up, three search programs, a brute force, and logs (no Lean)
 erdos-931/             write-up, three search programs, a Python check, and logs (no Lean)
 erdos-913/             write-up, the full list of terms to 10^16, two programs, a brute force, a sample check, and the OEIS b-file (no Lean)
+VibesCodeMath/Erdos686LeastSquare/   Challenge, Solution, Verify for the 2378² result
+erdos-686-least-square/  write-up and the Python checks
+VibesCodeMath/Erdos1056UpTo13/   Challenge, Solution, Verify for Erdős 1056, k ≤ 13
+erdos-1056/            write-up, the witness checks and the generators of the Lean pieces
+VibesCodeMath/Erdos340GreedySidon/   Challenge, Solution, Verify for the greedy Sidon data
+erdos-340-greedy-sidon/  write-up and the 128-term list
 oeis-a392801/          write-up, three scan programs, the exact Möbius formula check, and logs (no Lean)
 sun-p-2x-k2y/          write-up, the k = 47 list, three search programs, exact Python checks, and logs (no Lean)
 oeis-prime-index-sums/ write-up for A263546, A263076 and A153022, the scan programs, exact Python checks, and logs (no Lean)

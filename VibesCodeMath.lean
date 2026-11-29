@@ -21,6 +21,12 @@ public import VibesCodeMath.SortingSize.Solution
 public import VibesCodeMath.SortingSize.Verify
 public import VibesCodeMath.Erdos686RowsOfFour.Solution
 public import VibesCodeMath.Erdos686RowsOfFour.Verify
+public import VibesCodeMath.Erdos686LeastSquare.Solution
+public import VibesCodeMath.Erdos686LeastSquare.Verify
+public import VibesCodeMath.Erdos1056UpTo13.Solution
+public import VibesCodeMath.Erdos1056UpTo13.Verify
+public import VibesCodeMath.Erdos340GreedySidon.Solution
+public import VibesCodeMath.Erdos340GreedySidon.Verify
 
 @[expose] public section
 

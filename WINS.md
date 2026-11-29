@@ -1,12 +1,12 @@
 # Every result, by date
 
-**28 results** so far: 5 proof, 5 partial, 1 certified computation, 14 computation, 3 search bound.
+**31 results** so far: 6 proof, 7 partial, 1 certified computation, 14 computation, 3 search bound.
 
-By field: Mathematics 28.
+By field: Mathematics 31.
 
 Each line links to the folder with the code, the logs and the write-up. The labels mean the same as on the [front page](README.md#how-to-read-the-labels). Token figures are measured, from [TOKENS.md](TOKENS.md); "shared" means one figure covers several lines. Where a line has an *Idea*, it is the key step in one sentence; a *Speed-up* appears only where it was measured against a plain method that gave the same answers. The same list, for programs and websites, is in [wins/wins.json](wins/wins.json).
 
-## 2026-11-29 (5)
+## 2026-11-29 (8)
 
 | Result | Field | What is new | Kind | Tokens |
 | --- | --- | --- | --- | --- |
@@ -15,6 +15,9 @@ Each line links to the folder with the code, the logs and the write-up. The labe
 | [Erdős 137, k = 4 and 5](erdos-137/RESULT.md) | Mathematics | No product of 4 or 5 consecutive positive integers with largest factor at most 10^18 is powerful.<br>*Checked by:* Two separately written programs agree up to 10^18, a third up to 10^16; a search bound, not a proof.<br>*Idea:* A prime from 5 up divides at most one of five consecutive numbers, so every member must be powerful apart from its 2s and 3s, and up to 10^18 the only run of four such numbers is 1, 2, 3, 4. | 🔍 Search bound | 36.1M shared |
 | [Erdős 931](erdos-931/RESULT.md) | Mathematics | For runs of length 3 to 12 with n1 ≤ 10^7 and n2 ≤ 1.1·10^8, exactly 257 pairs of runs have products with the same prime factors.<br>*Checked by:* Two separately written programs, and a third variant, give the same 257 pairs.<br>*Idea:* Every prime of the second run must divide the first run, so the second run consists of smooth numbers and a hash of the prime set filters candidates quickly. | 🔢 Computation | 36.1M shared |
 | [Erdős 913 / OEIS A359747](erdos-913/RESULT.md) | Mathematics | Every term of A359747 up to 10^16, 2,099,547 in all, where the longest list we found had 1,149.<br>*Checked by:* Two separately written programs give identical lists, and the first 1000 terms equal the OEIS b-file.<br>*Idea:* At most one prime of n(n+1) can appear just once, so n or n + 1 is powerful, and only neighbours of powerful numbers need testing. | 🔢 Computation | 36.1M shared |
+| [Erdős 686, least square for rows of four](erdos-686-least-square/RESULT.md) | Mathematics | For rows of four, 2378² is proved to be the smallest square that is a ratio of two such rows; the example itself was found earlier by vilc.<br>*Checked by:* Lean kernel, standard axioms only.<br>*Idea:* A row of four is a square minus one, so the equation factors and leaves at most 48 values of n for each s, which the kernel checks one by one. | 🧩 Partial | 40.4M shared |
+| [Erdős 1056, k up to 13](erdos-1056/RESULT.md) | Mathematics | The formal-conjectures statement of Erdős 1056 is proved in Lean for k = 13, using the known witness prime 2374649; k ≤ 12 was already in Lean.<br>*Checked by:* Lean kernel, standard axioms only.<br>*Idea:* An interval product is 1 mod p exactly when two factorials share a residue, and 2374649 has one residue of j! repeated 14 times. | 🧩 Partial | 40.4M shared |
+| [Erdős 340, greedy Sidon data](erdos-340-greedy-sidon/RESULT.md) | Mathematics | The first 128 terms of the greedy Sidon sequence and every difference up to 165 are checked in Lean without native code; the data themselves were known.<br>*Checked by:* Lean kernel, standard axioms only.<br>*Idea:* Store a set and its sums as the bits of one number, so each greedy step is a single AND. | ✅ Proof | 40.4M shared |
 
 ## 2026-11-28 (5)
 

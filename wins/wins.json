@@ -1,12 +1,12 @@
 {
- "total": 28,
+ "total": 31,
  "latest": "2026-11-29",
  "by_field": {
-  "Mathematics": 28
+  "Mathematics": 31
  },
  "by_kind": {
-  "Proof": 5,
-  "Partial": 5,
+  "Proof": 6,
+  "Partial": 7,
   "Certified computation": 1,
   "Computation": 14,
   "Search bound": 3
@@ -14,7 +14,7 @@
  "by_date": {
   "2026-11-27": 18,
   "2026-11-28": 5,
-  "2026-11-29": 5
+  "2026-11-29": 8
  },
  "wins": [
   {
@@ -352,6 +352,42 @@
    "idea": "At most one prime of n(n+1) can appear just once, so n or n + 1 is powerful, and only neighbours of powerful numbers need testing.",
    "speedup": null,
    "tokens": "36.1M shared"
+  },
+  {
+   "date": "2026-11-29",
+   "field": "Mathematics",
+   "title": "Erdős 686, least square for rows of four",
+   "kind": "Partial",
+   "summary": "For rows of four, 2378² is proved to be the smallest square that is a ratio of two such rows; the example itself was found earlier by vilc.",
+   "checked_by": "Lean kernel, standard axioms only.",
+   "link": "https://github.com/VibesCode/VibesCode-Math/blob/main/erdos-686-least-square/RESULT.md",
+   "idea": "A row of four is a square minus one, so the equation factors and leaves at most 48 values of n for each s, which the kernel checks one by one.",
+   "speedup": null,
+   "tokens": "40.4M shared"
+  },
+  {
+   "date": "2026-11-29",
+   "field": "Mathematics",
+   "title": "Erdős 1056, k up to 13",
+   "kind": "Partial",
+   "summary": "The formal-conjectures statement of Erdős 1056 is proved in Lean for k = 13, using the known witness prime 2374649; k ≤ 12 was already in Lean.",
+   "checked_by": "Lean kernel, standard axioms only.",
+   "link": "https://github.com/VibesCode/VibesCode-Math/blob/main/erdos-1056/RESULT.md",
+   "idea": "An interval product is 1 mod p exactly when two factorials share a residue, and 2374649 has one residue of j! repeated 14 times.",
+   "speedup": null,
+   "tokens": "40.4M shared"
+  },
+  {
+   "date": "2026-11-29",
+   "field": "Mathematics",
+   "title": "Erdős 340, greedy Sidon data",
+   "kind": "Proof",
+   "summary": "The first 128 terms of the greedy Sidon sequence and every difference up to 165 are checked in Lean without native code; the data themselves were known.",
+   "checked_by": "Lean kernel, standard axioms only.",
+   "link": "https://github.com/VibesCode/VibesCode-Math/blob/main/erdos-340-greedy-sidon/RESULT.md",
+   "idea": "Store a set and its sums as the bits of one number, so each greedy step is a single AND.",
+   "speedup": null,
+   "tokens": "40.4M shared"
   }
  ]
 }
