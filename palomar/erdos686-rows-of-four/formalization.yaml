@@ -1,0 +1,116 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 686 for rows of four: no square from 4 to 81 is a ratio"
+  description: >-
+    Erdős Problem 686 asks whether every integer N ≥ 2 can be written as
+    N = (m+1)(m+2)⋯(m+k) / ((n+1)(n+2)⋯(n+k)) with k ≥ 2 and m ≥ n + k. This project proves,
+    in Lean 4 with Mathlib and only the standard axioms, that for blocks of length k = 4 none of
+    the eight squares N = 4, 9, 16, 25, 36, 49, 64, 81 has such a representation. One argument
+    covers all eight: (t+1)(t+2)(t+3)(t+4) = (t² + 5t + 5)² − 1, so N = s² gives
+    s²(V² − 1) = U² − 1, hence (sV − U)(sV + U) = s² − 1, which forces 2sV ≤ s² + s − 2 and is
+    impossible for V ≥ 5 when s ≤ 9. This is a small partial result: the argument is
+    elementary, the cases N = 4 and N = 25 at k = 4 are already proved in Lean elsewhere (see
+    related formalizations), and the problem itself stays open. The bound s ≤ 9 is a limit of
+    this argument, not of the truth: some larger squares are reachable, for example
+    1680·1681·1682·1683 = 2378² · 33·34·35·36.
+  authors:
+    - "VibesCode"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "VibesCode"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11D41", "11B65"]
+
+sources:
+  - title: "Erdős Problem #686"
+    authors:
+      - "Thomas Bloom (erdosproblems.com)"
+    contributors:
+      - name: "Paul Erdős"
+        role: "problem-proposer"
+    id: "https://www.erdosproblems.com/686"
+    type: "web discussion"
+    relationship: "independently-proves"
+    note: "Proves the special case k = 4 with N a square between 4 and 81; the problem in general is open."
+    author_endorsement: "not-contacted"
+  - title: "formal-conjectures: FormalConjectures/ErdosProblems/686.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/686.lean"
+    type: "other"
+    relationship: "background"
+    license: "Apache-2.0"
+    note: >-
+      The product and ratio shape of the statement follows Erdos686.erdos_686 there (Finset.Icc 1 k,
+      division in ℚ), with k fixed to 4 and N = s². No code is imported from it.
+    author_endorsement: "n/a"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/pull/7915"
+    relationship: "independent"
+    note: >-
+      Open pull request (by universe2explorer, Nov 2026, not merged when checked on Nov 29 2026)
+      that claims sorry-free proofs of the k = 4 cases N = 4 and N = 25, among others. It came
+      first for those two targets. No code from it is used.
+  - id: "https://github.com/conjectures-io/conjectures-contribution"
+    relationship: "independent"
+    note: >-
+      A Lean proof of the k = 4, N = 25 case (no_ratio_twenty_five_four, using the same square-gap
+      idea) appears there, found by GitHub code search on Nov 29 2026. No code from it is used.
+
+status:
+  scope: >-
+    Proved: for k = 4 and N = s² with 2 ≤ s ≤ 9, no n and m ≥ n + 4 give the ratio. Not proved:
+    any other k, any non-square N, any square N ≥ 100 at k = 4, or Erdős Problem 686 itself.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude (Anthropic)"]
+      framework: "n/a"
+      tool_setup: "AI-assisted: the proof was written with AI assistance (Claude) and is checked by Lean 4 with Mathlib."
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: >-
+    AI-assisted using Claude models, directed by VibesCode. The proof was written with AI
+    assistance and is checked by Lean.
+
+fidelity:
+  divergences: >-
+    none known. The statement keeps m ≥ n + 4 as in the problem, although the proof does not use
+    it (the claim also holds for overlapping blocks).
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none (no human expert review)"
+  notes: >-
+    No human mathematician has reviewed the proof; correctness rests on the Lean kernel check
+    (and Palomar's independent kernels). Before publication the work also went through an
+    automated, AI-based recheck (Claude), separate from the one that wrote the proof: a rerun of
+    the build from a fresh environment with #print axioms (propext, Classical.choice and
+    Quot.sound only); a second formal statement written blind from the informal wording and
+    proved equivalent in Lean; and an exact computer search (no representation for any of the
+    eight targets with n ≤ 200,000; a control search does find known ratios such as 14 and 22).
+    That recheck is not a human review.
+
+alignment:
+  namespace: ""
+  statements:
+    - source: "Erdős Problem 686, the case k = 4 and N ∈ {4, 9, 16, 25, 36, 49, 64, 81}"
+      lean: "erdos_686_rows_of_four"
+      module: "Challenge"
+      status: "partial"
+      note: "Stated as: for 2 ≤ s ≤ 9 there are no n and m ≥ n + 4 with (s² : ℚ) equal to the ratio."
+
+acknowledgements: >-
+  Mathlib; erdosproblems.com; google-deepmind/formal-conjectures for the statement shape; the
+  authors of formal-conjectures pull request 7915 and of the conjectures-io contribution for the
+  earlier Lean proofs of the N = 4 and N = 25 cases.
