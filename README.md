@@ -5,6 +5,7 @@
 **Open problems in number theory and combinatorics, worked on with AI and checked by machines that can't be fooled.**
 
 [![Results](https://img.shields.io/badge/results-24-2ea44f)](#results-at-a-glance)
+[![check](https://github.com/VibesCode/VibesCode-Math/actions/workflows/check.yml/badge.svg)](https://github.com/VibesCode/VibesCode-Math/actions/workflows/check.yml)
 [![Lean 4](https://img.shields.io/badge/Lean_4-v4.33.1-4051b5)](lean-toolchain)
 [![Mathlib](https://img.shields.io/badge/Mathlib-v4.33.1-4051b5)](lake-manifest.json)
 [![Palomar](https://img.shields.io/badge/Palomar_registry-4_entries-8250df)](#registered-proofs)
