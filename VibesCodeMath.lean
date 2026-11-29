@@ -19,6 +19,8 @@ public import VibesCodeMath.OeisA120121.Solution
 public import VibesCodeMath.OeisA120121.Verify
 public import VibesCodeMath.SortingSize.Solution
 public import VibesCodeMath.SortingSize.Verify
+public import VibesCodeMath.Erdos686RowsOfFour.Solution
+public import VibesCodeMath.Erdos686RowsOfFour.Verify
 
 @[expose] public section
 

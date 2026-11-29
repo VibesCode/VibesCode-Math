@@ -1,0 +1,3 @@
+fold identity: ok for t < 10000
+direct search k=4, N in 4..81 squares, n <= 200000: 0 solutions []
+control, non-square targets 14, 15, 22, n < 3000: [(14, 2, 6), (15, 11, 24), (22, 2, 7), (22, 13, 31)] count 4

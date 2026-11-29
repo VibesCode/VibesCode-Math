@@ -17,7 +17,7 @@ for t in erdos707_even_order_check erdos707_order_div_two_or_three_check; do
   echo "$out" | grep -q "'$t' depends on axioms: \[propext, Classical.choice, Quot.sound\]" \
     && echo "Erdős 707 ($t): ok, standard axioms only" || { echo "Erdős 707 $t: unexpected axioms"; exit 1; }
 done
-for t in van_voorhis_recurrence_check SortNet.bounds_from_s11 SortNet.unconditional_small a120121_bound_check huber_s16_ge_check huber_s17_ge_check huber_s18_ge_check a379397_bound_check a066494_reduction_check crystal_reduction_check CrystalUniqueness.crystal_iff_chain CrystalUniqueness.crystal_iff_pell CrystalUniqueness.crystal_k_determines CrystalUniqueness.x_strictMono CrystalUniqueness.nn_strictMonoOn; do
+for t in erdos686_rows_of_four_check Erdos686RowsOfFour.second_translation_holds van_voorhis_recurrence_check SortNet.bounds_from_s11 SortNet.unconditional_small a120121_bound_check huber_s16_ge_check huber_s17_ge_check huber_s18_ge_check a379397_bound_check a066494_reduction_check crystal_reduction_check CrystalUniqueness.crystal_iff_chain CrystalUniqueness.crystal_iff_pell CrystalUniqueness.crystal_k_determines CrystalUniqueness.x_strictMono CrystalUniqueness.nn_strictMonoOn; do
   echo "$out" | grep -q "'$t' depends on axioms: \[propext, Classical.choice, Quot.sound\]" \
     && echo "$t: ok, standard axioms only" || { echo "$t: unexpected axioms"; exit 1; }
 done
@@ -65,6 +65,7 @@ cc -O2 -pthread -o "$T/both" oeis-prime-index-sums/scripts/both.c -lm && cc -O2 
 e1=$(cd erdos-686-677/scripts/cf && python3 control3.py) && [ "$e1" = "planted 300 found 300 missed []" ] && echo "Erdős 686/677 continued-fraction search finds 300 of 300 planted solutions: ok" || { echo "Erdős 686 cf control FAILED"; exit 1; }
 e2=$(cd erdos-686-677/scripts/walk && python3 second_control.py | tr '\n' ' ') && [ "$e2" = "second program planted: 200 found 200 brute vs walk k=3..6 N=2..40 n<=3000: sols 12 mismatch 0 " ] && echo "Erdős 686/677 Stern-Brocot walk: 200 of 200 planted, agrees with brute force: ok" || { echo "Erdős 686 walk control FAILED"; exit 1; }
 e3=$(cd erdos-686-677/scripts/third && python3 mine.py 686 4 3 50 300) && echo "$e3" | grep -q "solutions(m>=n+k) \[\]; overlapping m<n+k \[(0, 1)\]" && e4=$(cd erdos-686-677/scripts/third && python3 mine677.py 7) && echo "$e4" | grep -q "equal-lcm \[\], direct n<=1000 \[\]" && echo "Erdős 686 (N=4, k=3, X <= 10^50) and 677 (k=7, X <= 10^100) with the third program: ok" || { echo "Erdős 686/677 third program FAILED"; exit 1; }
+r4=$(python3 erdos-686-rows-of-four/scripts/check.py 2000) && echo "$r4" | grep -q "n <= 2000: 0 solutions" && echo "Erdős 686 rows of four: no square 4..81 for n <= 2000, controls found: ok" || { echo "Erdős 686 rows of four check FAILED"; exit 1; }
 sn=$(python3 sorting-network-size/scripts/check.py); echo "$sn" | diff -q - sorting-network-size/scripts/check.out >/dev/null && echo "Sorting networks: exact s(n), n <= 6, and random checks: ok" || { echo "Sorting networks check FAILED"; exit 1; }
 echo "== Huber Sidon witnesses =="
 python3 huber-sidon/code/check.py 16 huber-sidon/witnesses/s16.txt | grep -q "^OK n=16 |M_n|=157 |A|=83 Sidon" && echo "s(16) >= 83 witness: ok" || { echo "s16 witness FAILED"; exit 1; }
