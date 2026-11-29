@@ -1,0 +1,237 @@
+{
+ "total": 24,
+ "latest": "2026-11-29",
+ "by_field": {
+  "Mathematics": 24
+ },
+ "by_kind": {
+  "Proof": 5,
+  "Partial": 5,
+  "Certified computation": 1,
+  "Computation": 11,
+  "Search bound": 2
+ },
+ "by_date": {
+  "2026-11-27": 18,
+  "2026-11-28": 5,
+  "2026-11-29": 1
+ },
+ "wins": [
+  {
+   "date": "2026-11-27",
+   "field": "Mathematics",
+   "title": "Ono Cor. 1.2",
+   "kind": "Proof",
+   "summary": "tan(arctan 1 + ⋯ + arctan n) is never a whole number for n ≥ 5 outside a known exceptional set, with Ono's unstated n₀ pinned to 5, in Lean.",
+   "link": "https://github.com/VibesCode/VibesCode-Math/blob/main/tan-arctan-explicit/RESULT.md",
+   "tokens": "45.6M"
+  },
+  {
+   "date": "2026-11-27",
+   "field": "Mathematics",
+   "title": "Erdős 707",
+   "kind": "Partial",
+   "summary": "Mueller's sets {0, 1, 3, 11} and {0, 1, 4, 11} can't sit inside a perfect difference set of even order, in Lean, with Hall's multiplier theorem.",
+   "link": "https://github.com/VibesCode/VibesCode-Math/blob/main/erdos-707/RESULT.md",
+   "tokens": "20.8M"
+  },
+  {
+   "date": "2026-11-27",
+   "field": "Mathematics",
+   "title": "Huber Sidon",
+   "kind": "Certified computation",
+   "summary": "The largest Sidon set among the multinomial coefficients has size 83, 96 and 119 for n = 16, 17, 18.",
+   "link": "https://github.com/VibesCode/VibesCode-Math/blob/main/huber-sidon/RESULT.md",
+   "tokens": "19.4M"
+  },
+  {
+   "date": "2026-11-27",
+   "field": "Mathematics",
+   "title": "Crystal uniqueness",
+   "kind": "Partial",
+   "summary": "Three results that rule out a number being a crystal in two places, for the cases stated.",
+   "link": "https://github.com/VibesCode/VibesCode-Math/blob/main/crystal-uniqueness/RESULT.md",
+   "tokens": "51.9M"
+  },
+  {
+   "date": "2026-11-27",
+   "field": "Mathematics",
+   "title": "OEIS A135508",
+   "kind": "Partial",
+   "summary": "McEachen's conjecture holds for an infinite family of primes, in Lean, and for every prime below 160,000.",
+   "link": "https://github.com/VibesCode/VibesCode-Math/blob/main/oeis-a135508/RESULT.md",
+   "tokens": "11.0M"
+  },
+  {
+   "date": "2026-11-27",
+   "field": "Mathematics",
+   "title": "Sorting networks",
+   "kind": "Proof",
+   "summary": "Van Voorhis's 1972 lower bound on the size of sorting networks, checked in Lean; we found no earlier formal proof.",
+   "link": "https://github.com/VibesCode/VibesCode-Math/blob/main/sorting-network-size/RESULT.md",
+   "tokens": "13.2M"
+  },
+  {
+   "date": "2026-11-27",
+   "field": "Mathematics",
+   "title": "OEIS A245212",
+   "kind": "Partial",
+   "summary": "The σ(n) conjecture is proved in Lean when the odd part of n has no repeated prime factor.",
+   "link": "https://github.com/VibesCode/VibesCode-Math/blob/main/oeis-a245212/RESULT.md",
+   "tokens": "8.3M"
+  },
+  {
+   "date": "2026-11-27",
+   "field": "Mathematics",
+   "title": "OEIS A120121–A120123",
+   "kind": "Proof",
+   "summary": "139968 is the largest term in all three entries.",
+   "link": "https://github.com/VibesCode/VibesCode-Math/blob/main/oeis-a120121/RESULT.md",
+   "tokens": "14.5M shared"
+  },
+  {
+   "date": "2026-11-27",
+   "field": "Mathematics",
+   "title": "OEIS A379397–A379400",
+   "kind": "Proof",
+   "summary": "The lists of numbers with exactly 2 to 5 ways of being written as a sum of up to nine positive cubes are complete.",
+   "link": "https://github.com/VibesCode/VibesCode-Math/blob/main/oeis-a379397/RESULT.md",
+   "tokens": "5.0M"
+  },
+  {
+   "date": "2026-11-27",
+   "field": "Mathematics",
+   "title": "OEIS A066494 / A066516",
+   "kind": "Proof",
+   "summary": "Both lists are complete, with no Riemann hypothesis needed.",
+   "link": "https://github.com/VibesCode/VibesCode-Math/blob/main/oeis-a066494/RESULT.md",
+   "tokens": "8.0M"
+  },
+  {
+   "date": "2026-11-27",
+   "field": "Mathematics",
+   "title": "OEIS A058627",
+   "kind": "Computation",
+   "summary": "The 15 known numbers with φ(n) equal to the product of their digits are all of them.",
+   "link": "https://github.com/VibesCode/VibesCode-Math/blob/main/oeis-a058627/RESULT.md",
+   "tokens": "14.5M shared"
+  },
+  {
+   "date": "2026-11-27",
+   "field": "Mathematics",
+   "title": "CA(179; 3, 39, 4)",
+   "kind": "Computation",
+   "summary": "A covering array with 179 rows, one fewer than the best known.",
+   "link": "https://github.com/VibesCode/VibesCode-Math/blob/main/covering-array-ca179/RESULT.md",
+   "tokens": "26.9M shared"
+  },
+  {
+   "date": "2026-11-27",
+   "field": "Mathematics",
+   "title": "CA(216; 3, 11, 5)",
+   "kind": "Computation",
+   "summary": "A covering array with 216 rows, two fewer than the best we found published.",
+   "link": "https://github.com/VibesCode/VibesCode-Math/blob/main/covering-array-ca216/RESULT.md",
+   "tokens": "26.9M shared"
+  },
+  {
+   "date": "2026-11-27",
+   "field": "Mathematics",
+   "title": "OEIS A392801 / A262783",
+   "kind": "Computation",
+   "summary": "The 14th term, past a search bound that stood since 2018.",
+   "link": "https://github.com/VibesCode/VibesCode-Math/blob/main/oeis-a392801/RESULT.md",
+   "tokens": "73.8M shared"
+  },
+  {
+   "date": "2026-11-27",
+   "field": "Mathematics",
+   "title": "OEIS A073614",
+   "kind": "Computation",
+   "summary": "Two new terms, a(23) and a(24), and no others up to 10^13.",
+   "link": "https://github.com/VibesCode/VibesCode-Math/blob/main/oeis-a073614/RESULT.md",
+   "tokens": "73.8M shared"
+  },
+  {
+   "date": "2026-11-27",
+   "field": "Mathematics",
+   "title": "OEIS A224241",
+   "kind": "Computation",
+   "summary": "Three new terms below 1.4·10^12.",
+   "link": "https://github.com/VibesCode/VibesCode-Math/blob/main/oeis-a224241/RESULT.md",
+   "tokens": "73.8M shared"
+  },
+  {
+   "date": "2026-11-27",
+   "field": "Mathematics",
+   "title": "OEIS A226472",
+   "kind": "Computation",
+   "summary": "Three new terms below 10^11.",
+   "link": "https://github.com/VibesCode/VibesCode-Math/blob/main/oeis-a226472/RESULT.md",
+   "tokens": "73.8M shared"
+  },
+  {
+   "date": "2026-11-27",
+   "field": "Mathematics",
+   "title": "Erdős 261(ii)",
+   "kind": "Search bound",
+   "summary": "The statement holds for every n up to a million.",
+   "link": "https://github.com/VibesCode/VibesCode-Math/blob/main/erdos-261/RESULT.md",
+   "tokens": "17.5M"
+  },
+  {
+   "date": "2026-11-28",
+   "field": "Mathematics",
+   "title": "OEIS A263546",
+   "kind": "Computation",
+   "summary": "Thirteen new terms, complete up to all primes below 10^13.",
+   "link": "https://github.com/VibesCode/VibesCode-Math/blob/main/oeis-prime-index-sums/RESULT.md",
+   "tokens": "30.5M shared"
+  },
+  {
+   "date": "2026-11-28",
+   "field": "Mathematics",
+   "title": "OEIS A263076",
+   "kind": "Computation",
+   "summary": "Two new terms, complete up to π(10^13).",
+   "link": "https://github.com/VibesCode/VibesCode-Math/blob/main/oeis-prime-index-sums/RESULT.md",
+   "tokens": "30.5M shared"
+  },
+  {
+   "date": "2026-11-28",
+   "field": "Mathematics",
+   "title": "OEIS A153022",
+   "kind": "Computation",
+   "summary": "As we read the definition, three listed terms don't fit it, and the true next term is 41425567038.",
+   "link": "https://github.com/VibesCode/VibesCode-Math/blob/main/oeis-prime-index-sums/RESULT.md",
+   "tokens": "30.5M shared"
+  },
+  {
+   "date": "2026-11-28",
+   "field": "Mathematics",
+   "title": "Sun, p + 2^x + 47·2^y",
+   "kind": "Computation",
+   "summary": "Exactly 143 exceptions below 10^10, where one was known.",
+   "link": "https://github.com/VibesCode/VibesCode-Math/blob/main/sun-p-2x-k2y/RESULT.md",
+   "tokens": "24.7M"
+  },
+  {
+   "date": "2026-11-28",
+   "field": "Mathematics",
+   "title": "Erdős 686 and 677",
+   "kind": "Search bound",
+   "summary": "No solutions up to 10^1000 for 686 (N = 4 and 25) and up to 10^100 for 677, in the ranges stated.",
+   "link": "https://github.com/VibesCode/VibesCode-Math/blob/main/erdos-686-677/RESULT.md",
+   "tokens": "13.0M"
+  },
+  {
+   "date": "2026-11-29",
+   "field": "Mathematics",
+   "title": "Erdős 686, rows of four",
+   "kind": "Partial",
+   "summary": "Rows of four consecutive numbers can't have a ratio equal to any square from 4 to 81, in one Lean proof.",
+   "link": "https://github.com/VibesCode/VibesCode-Math/blob/main/erdos-686-rows-of-four/RESULT.md",
+   "tokens": "6.8M"
+  }
+ ]
+}

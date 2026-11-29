@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Check wins/ledger.tsv and write WINS.md and the count on the front page.
+"""Check wins/ledger.tsv and write WINS.md, wins/wins.json and the count on the front page.
 
-  python3 wins/render.py           check the ledger, rewrite WINS.md and the README count
-  python3 wins/render.py --check   check only; fail if WINS.md or the README count is out of date
+  python3 wins/render.py           check the ledger, rewrite WINS.md, wins/wins.json and the README count
+  python3 wins/render.py --check   check only; fail if any of the three is out of date
 """
-import os, re, sys
+import json, os, re, sys
 from collections import Counter
 from datetime import date
 
@@ -12,7 +12,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KINDS = ["Proof", "Partial", "Certified computation", "Computation", "Search bound"]
 ICON = {"Proof": "✅", "Partial": "🧩", "Certified computation": "🧾",
         "Computation": "🔢", "Search bound": "🔍"}
-COLS = ["date", "id", "kind", "folder", "tokens", "new"]
+REPO = "https://github.com/VibesCode/VibesCode-Math/blob/main/"
+COLS = ["date", "field", "id", "kind", "folder", "tokens", "new"]
 
 def fail(msg):
     print("ledger: " + msg); sys.exit(1)
@@ -32,6 +33,8 @@ def load():
             date.fromisoformat(r["date"])
         except ValueError:
             fail(f"line {n}: bad date {r['date']!r}")
+        if not re.fullmatch(r"[A-Z][A-Za-z ]*", r["field"]):
+            fail(f"line {n}: field {r['field']!r} must be a capitalised name like Mathematics")
         if r["kind"] not in KINDS:
             fail(f"line {n}: kind {r['kind']!r} not one of {KINDS}")
         if not os.path.isfile(os.path.join(ROOT, r["folder"], "RESULT.md")):
@@ -54,17 +57,33 @@ def wins_md(rows):
     out = ["# Every result, by date", "",
            f"**{len(rows)} results** so far: " +
            ", ".join(f"{c[k]} {k.lower()}" for k in KINDS if c[k]) + ".", "",
+           "By field: " + ", ".join(f"{f} {m}" for f, m in sorted(Counter(r["field"] for r in rows).items())) + ".", "",
            "Each line links to the folder with the code, the logs and the write-up. "
            "The labels mean the same as on the [front page](README.md#how-to-read-the-labels). "
-           "Token figures are measured, from [TOKENS.md](TOKENS.md); \"shared\" means one figure covers several lines.", ""]
+           "Token figures are measured, from [TOKENS.md](TOKENS.md); \"shared\" means one figure covers several lines. "
+           "The same list, for programs and websites, is in [wins/wins.json](wins/wins.json).", ""]
     for d in sorted({r["date"] for r in rows}, reverse=True):
         day = [r for r in rows if r["date"] == d]
-        out += [f"## {d} ({len(day)})", "", "| Result | What is new | Kind | Tokens |", "| --- | --- | --- | --- |"]
+        out += [f"## {d} ({len(day)})", "", "| Result | Field | What is new | Kind | Tokens |", "| --- | --- | --- | --- | --- |"]
         for r in day:
-            out.append(f"| [{r['id']}]({r['folder']}/RESULT.md) | {r['new']} | {ICON[r['kind']]} {r['kind']} | {r['tokens']} |")
+            out.append(f"| [{r['id']}]({r['folder']}/RESULT.md) | {r['field']} | {r['new']} | {ICON[r['kind']]} {r['kind']} | {r['tokens']} |")
         out.append("")
     out.append("*This page is generated from [wins/ledger.tsv](wins/ledger.tsv) by `python3 wins/render.py`.*")
     return "\n".join(out) + "\n"
+
+def wins_json(rows):
+    by = lambda key: dict(sorted(Counter(r[key] for r in rows).items()))
+    data = {
+        "total": len(rows),
+        "latest": rows[-1]["date"],
+        "by_field": by("field"),
+        "by_kind": {k: v for k, v in ((k, by("kind").get(k, 0)) for k in KINDS) if v},
+        "by_date": by("date"),
+        "wins": [{"date": r["date"], "field": r["field"], "title": r["id"], "kind": r["kind"],
+                  "summary": r["new"], "link": REPO + r["folder"] + "/RESULT.md",
+                  "tokens": r["tokens"]} for r in rows],
+    }
+    return json.dumps(data, ensure_ascii=False, indent=1) + "\n"
 
 def readme(text, rows):
     n = len(rows)
@@ -79,16 +98,19 @@ def readme(text, rows):
 def main():
     rows = load()
     wp, rp = os.path.join(ROOT, "WINS.md"), os.path.join(ROOT, "README.md")
-    want_w = wins_md(rows)
+    jp = os.path.join(ROOT, "wins", "wins.json")
+    want_w, want_j = wins_md(rows), wins_json(rows)
     old_r = open(rp, encoding="utf-8").read()
     want_r = readme(old_r, rows)
     if "--check" in sys.argv:
         have_w = open(wp, encoding="utf-8").read() if os.path.exists(wp) else ""
-        if have_w != want_w or old_r != want_r:
-            fail("WINS.md or the README count is out of date; run python3 wins/render.py")
-        print(f"ledger: {len(rows)} results, WINS.md and README count up to date")
+        have_j = open(jp, encoding="utf-8").read() if os.path.exists(jp) else ""
+        if have_w != want_w or have_j != want_j or old_r != want_r:
+            fail("WINS.md, wins/wins.json or the README count is out of date; run python3 wins/render.py")
+        print(f"ledger: {len(rows)} results, WINS.md, wins.json and README count up to date")
         return
     open(wp, "w", encoding="utf-8").write(want_w)
+    open(jp, "w", encoding="utf-8").write(want_j)
     open(rp, "w", encoding="utf-8").write(want_r)
     print(f"ledger: {len(rows)} results written")
 

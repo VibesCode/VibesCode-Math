@@ -220,7 +220,7 @@ covering-array-ca216/  the array CA(216; 3, 11, 5), its hash, two standalone che
 check.sh               reruns everything
 TOKENS.md              measured token usage and models for each result
 WINS.md                every result by date, generated from wins/ledger.tsv
-wins/                  the ledger (one line per result) and the script that checks it and writes WINS.md
+wins/                  the ledger (one line per result), wins.json (the same list for programs), and the script that checks them and writes WINS.md
 palomar/tan-arctan-explicit/   the headline theorem as a standalone package for the Palomar registry
 palomar/erdos707-mueller-sets/  the Erdős 707 result, the same way
 palomar/a135508-partial/       the A135508 partial result, the same way
