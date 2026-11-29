@@ -13,7 +13,7 @@ KINDS = ["Proof", "Partial", "Certified computation", "Computation", "Search bou
 ICON = {"Proof": "✅", "Partial": "🧩", "Certified computation": "🧾",
         "Computation": "🔢", "Search bound": "🔍"}
 REPO = "https://github.com/VibesCode/VibesCode-Math/blob/main/"
-COLS = ["date", "field", "id", "kind", "folder", "tokens", "new"]
+COLS = ["date", "field", "id", "kind", "folder", "tokens", "new", "idea", "speedup"]
 
 def fail(msg):
     print("ledger: " + msg); sys.exit(1)
@@ -26,6 +26,10 @@ def load():
         fail("header must be: " + " ".join(COLS))
     for n, line in enumerate(lines[1:], 2):
         p = line.split("\t")
+        if len(p) == len(COLS) - 2:
+            p += ["", ""]  # idea and speedup are optional
+        elif len(p) == len(COLS) - 1:
+            p += [""]
         if len(p) != len(COLS):
             fail(f"line {n}: {len(p)} fields, expected {len(COLS)}")
         r = dict(zip(COLS, (x.strip() for x in p)))
@@ -43,6 +47,9 @@ def load():
             fail(f"line {n}: tokens {r['tokens']!r} must be a measured figure like 12.3M, '12.3M shared', or 'not recorded'")
         if not r["id"] or not r["new"].endswith("."):
             fail(f"line {n}: id must be set and 'new' must be one full sentence")
+        for k in ("idea", "speedup"):
+            if r[k] and not r[k].endswith("."):
+                fail(f"line {n}: {k} must be one full sentence or empty")
         if r["id"] in seen:
             fail(f"line {n}: duplicate id {r['id']!r}")
         seen.add(r["id"])
@@ -51,6 +58,14 @@ def load():
     if dates != sorted(dates):
         fail("lines must be in date order")
     return rows
+
+def cell(r):
+    s = r["new"]
+    if r["idea"]:
+        s += f"<br>*Idea:* {r['idea']}"
+    if r["speedup"]:
+        s += f"<br>*Speed-up, measured:* {r['speedup']}"
+    return s
 
 def wins_md(rows):
     c = Counter(r["kind"] for r in rows)
@@ -61,12 +76,13 @@ def wins_md(rows):
            "Each line links to the folder with the code, the logs and the write-up. "
            "The labels mean the same as on the [front page](README.md#how-to-read-the-labels). "
            "Token figures are measured, from [TOKENS.md](TOKENS.md); \"shared\" means one figure covers several lines. "
+           "Where a line has an *Idea*, it is the key step in one sentence; a *Speed-up* appears only where it was measured against a plain method that gave the same answers. "
            "The same list, for programs and websites, is in [wins/wins.json](wins/wins.json).", ""]
     for d in sorted({r["date"] for r in rows}, reverse=True):
         day = [r for r in rows if r["date"] == d]
         out += [f"## {d} ({len(day)})", "", "| Result | Field | What is new | Kind | Tokens |", "| --- | --- | --- | --- | --- |"]
         for r in day:
-            out.append(f"| [{r['id']}]({r['folder']}/RESULT.md) | {r['field']} | {r['new']} | {ICON[r['kind']]} {r['kind']} | {r['tokens']} |")
+            out.append(f"| [{r['id']}]({r['folder']}/RESULT.md) | {r['field']} | {cell(r)} | {ICON[r['kind']]} {r['kind']} | {r['tokens']} |")
         out.append("")
     out.append("*This page is generated from [wins/ledger.tsv](wins/ledger.tsv) by `python3 wins/render.py`.*")
     return "\n".join(out) + "\n"
@@ -81,6 +97,7 @@ def wins_json(rows):
         "by_date": by("date"),
         "wins": [{"date": r["date"], "field": r["field"], "title": r["id"], "kind": r["kind"],
                   "summary": r["new"], "link": REPO + r["folder"] + "/RESULT.md",
+                  "idea": r["idea"] or None, "speedup": r["speedup"] or None,
                   "tokens": r["tokens"]} for r in rows],
     }
     return json.dumps(data, ensure_ascii=False, indent=1) + "\n"

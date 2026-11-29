@@ -24,6 +24,8 @@
    "kind": "Proof",
    "summary": "tan(arctan 1 + ⋯ + arctan n) is never a whole number for n ≥ 5 outside a known exceptional set, with Ono's unstated n₀ pinned to 5, in Lean.",
    "link": "https://github.com/VibesCode/VibesCode-Math/blob/main/tan-arctan-explicit/RESULT.md",
+   "idea": "Two distinct primes above 2n that divide numbers of the form 1 + k² rule out a whole-number value outside the exceptional set; twelve explicit primes cover small n and a Chebyshev-type count covers the rest.",
+   "speedup": null,
    "tokens": "45.6M"
   },
   {
@@ -33,6 +35,8 @@
    "kind": "Partial",
    "summary": "Mueller's sets {0, 1, 3, 11} and {0, 1, 4, 11} can't sit inside a perfect difference set of even order, in Lean, with Hall's multiplier theorem.",
    "link": "https://github.com/VibesCode/VibesCode-Math/blob/main/erdos-707/RESULT.md",
+   "idea": "Baer's polarity argument and Hall's multiplier theorem each force an extra element into the set, and that element repeats a difference.",
+   "speedup": null,
    "tokens": "20.8M"
   },
   {
@@ -42,6 +46,8 @@
    "kind": "Certified computation",
    "summary": "The largest Sidon set among the multinomial coefficients has size 83, 96 and 119 for n = 16, 17, 18.",
    "link": "https://github.com/VibesCode/VibesCode-Math/blob/main/huber-sidon/RESULT.md",
+   "idea": "Explicit sets give the lower bounds; the upper bounds are SAT unsatisfiability proofs, each verified by an independent proof checker.",
+   "speedup": null,
    "tokens": "19.4M"
   },
   {
@@ -51,6 +57,8 @@
    "kind": "Partial",
    "summary": "Three results that rule out a number being a crystal in two places, for the cases stated.",
    "link": "https://github.com/VibesCode/VibesCode-Math/blob/main/crystal-uniqueness/RESULT.md",
+   "idea": "A Lean-checked reduction, then lower bounds for linear forms in logarithms with Baker–Davenport reduction, and a Pell equation for the chain k = 4.",
+   "speedup": null,
    "tokens": "51.9M"
   },
   {
@@ -60,6 +68,8 @@
    "kind": "Partial",
    "summary": "McEachen's conjecture holds for an infinite family of primes, in Lean, and for every prime below 160,000.",
    "link": "https://github.com/VibesCode/VibesCode-Math/blob/main/oeis-a135508/RESULT.md",
+   "idea": "A prime p can divide the product only through the factor added at step p − 2, which reduces the question to whether small primes divide early terms.",
+   "speedup": null,
    "tokens": "11.0M"
   },
   {
@@ -69,6 +79,8 @@
    "kind": "Proof",
    "summary": "Van Voorhis's 1972 lower bound on the size of sorting networks, checked in Lean; we found no earlier formal proof.",
    "link": "https://github.com/VibesCode/VibesCode-Math/blob/main/sorting-network-size/RESULT.md",
+   "idea": "Follow the smallest input through the network: some wire's path meets at least ⌈log₂ n⌉ comparators, and removing it leaves a sorting network on n − 1 wires.",
+   "speedup": null,
    "tokens": "13.2M"
   },
   {
@@ -78,6 +90,8 @@
    "kind": "Partial",
    "summary": "The σ(n) conjecture is proved in Lean when the odd part of n has no repeated prime factor.",
    "link": "https://github.com/VibesCode/VibesCode-Math/blob/main/oeis-a245212/RESULT.md",
+   "idea": "A parity argument: both sides are built from multiplicative functions, and when the odd part is squarefree one side is odd and the other even.",
+   "speedup": null,
    "tokens": "8.3M"
   },
   {
@@ -87,6 +101,8 @@
    "kind": "Proof",
    "summary": "139968 is the largest term in all three entries.",
    "link": "https://github.com/VibesCode/VibesCode-Math/blob/main/oeis-a120121/RESULT.md",
+   "idea": "The digit product and digit sum depend only on which digits occur, so the search runs over digit multisets instead of numbers, up to a proved bound of 84 digits.",
+   "speedup": null,
    "tokens": "14.5M shared"
   },
   {
@@ -96,6 +112,8 @@
    "kind": "Proof",
    "summary": "The lists of numbers with exactly 2 to 5 ways of being written as a sum of up to nine positive cubes are complete.",
    "link": "https://github.com/VibesCode/VibesCode-Math/blob/main/oeis-a379397/RESULT.md",
+   "idea": "Dickson's eight-cubes theorem bounds how large such numbers can be, so an exact finite count settles each list.",
+   "speedup": null,
    "tokens": "5.0M"
   },
   {
@@ -105,6 +123,8 @@
    "kind": "Proof",
    "summary": "Both lists are complete, with no Riemann hypothesis needed.",
    "link": "https://github.com/VibesCode/VibesCode-Math/blob/main/oeis-a066494/RESULT.md",
+   "idea": "Explicit bounds on prime gaps and on n/φ(n) rule out every n from 688,383 on, and a computation covers the rest.",
+   "speedup": null,
    "tokens": "8.0M"
   },
   {
@@ -114,6 +134,8 @@
    "kind": "Computation",
    "summary": "The 15 known numbers with φ(n) equal to the product of their digits are all of them.",
    "link": "https://github.com/VibesCode/VibesCode-Math/blob/main/oeis-a058627/RESULT.md",
+   "idea": "n/φ(n) stays below 8.2586 when every prime factor p has p − 1 built from 2, 3, 5 and 7, which caps n at 41 digits and makes the search finite.",
+   "speedup": null,
    "tokens": "14.5M shared"
   },
   {
@@ -123,6 +145,8 @@
    "kind": "Computation",
    "summary": "A covering array with 179 rows, one fewer than the best known.",
    "link": "https://github.com/VibesCode/VibesCode-Math/blob/main/covering-array-ca179/RESULT.md",
+   "idea": null,
+   "speedup": null,
    "tokens": "26.9M shared"
   },
   {
@@ -132,6 +156,8 @@
    "kind": "Computation",
    "summary": "A covering array with 216 rows, two fewer than the best we found published.",
    "link": "https://github.com/VibesCode/VibesCode-Math/blob/main/covering-array-ca216/RESULT.md",
+   "idea": null,
+   "speedup": null,
    "tokens": "26.9M shared"
   },
   {
@@ -141,6 +167,8 @@
    "kind": "Computation",
    "summary": "The 14th term, past a search bound that stood since 2018.",
    "link": "https://github.com/VibesCode/VibesCode-Math/blob/main/oeis-a392801/RESULT.md",
+   "idea": "Closed Möbius formulas count and sum the squarefree numbers up to X exactly, with no sieve.",
+   "speedup": null,
    "tokens": "73.8M shared"
   },
   {
@@ -150,6 +178,8 @@
    "kind": "Computation",
    "summary": "Two new terms, a(23) and a(24), and no others up to 10^13.",
    "link": "https://github.com/VibesCode/VibesCode-Math/blob/main/oeis-a073614/RESULT.md",
+   "idea": null,
+   "speedup": null,
    "tokens": "73.8M shared"
   },
   {
@@ -159,6 +189,8 @@
    "kind": "Computation",
    "summary": "Three new terms below 1.4·10^12.",
    "link": "https://github.com/VibesCode/VibesCode-Math/blob/main/oeis-a224241/RESULT.md",
+   "idea": null,
+   "speedup": null,
    "tokens": "73.8M shared"
   },
   {
@@ -168,6 +200,8 @@
    "kind": "Computation",
    "summary": "Three new terms below 10^11.",
    "link": "https://github.com/VibesCode/VibesCode-Math/blob/main/oeis-a226472/RESULT.md",
+   "idea": null,
+   "speedup": null,
    "tokens": "73.8M shared"
   },
   {
@@ -177,6 +211,8 @@
    "kind": "Search bound",
    "summary": "The statement holds for every n up to a million.",
    "link": "https://github.com/VibesCode/VibesCode-Math/blob/main/erdos-261/RESULT.md",
+   "idea": "Each representation is a sequence of doubling steps that has to reach zero, so a search can follow the steps exactly.",
+   "speedup": null,
    "tokens": "17.5M"
   },
   {
@@ -186,6 +222,8 @@
    "kind": "Computation",
    "summary": "Thirteen new terms, complete up to all primes below 10^13.",
    "link": "https://github.com/VibesCode/VibesCode-Math/blob/main/oeis-prime-index-sums/RESULT.md",
+   "idea": null,
+   "speedup": null,
    "tokens": "30.5M shared"
   },
   {
@@ -195,6 +233,8 @@
    "kind": "Computation",
    "summary": "Two new terms, complete up to π(10^13).",
    "link": "https://github.com/VibesCode/VibesCode-Math/blob/main/oeis-prime-index-sums/RESULT.md",
+   "idea": null,
+   "speedup": null,
    "tokens": "30.5M shared"
   },
   {
@@ -204,6 +244,8 @@
    "kind": "Computation",
    "summary": "As we read the definition, three listed terms don't fit it, and the true next term is 41425567038.",
    "link": "https://github.com/VibesCode/VibesCode-Math/blob/main/oeis-prime-index-sums/RESULT.md",
+   "idea": null,
+   "speedup": null,
    "tokens": "30.5M shared"
   },
   {
@@ -213,6 +255,8 @@
    "kind": "Computation",
    "summary": "Exactly 143 exceptions below 10^10, where one was known.",
    "link": "https://github.com/VibesCode/VibesCode-Math/blob/main/sun-p-2x-k2y/RESULT.md",
+   "idea": null,
+   "speedup": null,
    "tokens": "24.7M"
   },
   {
@@ -222,6 +266,8 @@
    "kind": "Search bound",
    "summary": "No solutions up to 10^1000 for 686 (N = 4 and 25) and up to 10^100 for 677, in the ranges stated.",
    "link": "https://github.com/VibesCode/VibesCode-Math/blob/main/erdos-686-677/RESULT.md",
+   "idea": "Any large solution would be an unusually good rational approximation of a fixed root, and continued fractions list every such candidate.",
+   "speedup": null,
    "tokens": "13.0M"
   },
   {
@@ -231,6 +277,8 @@
    "kind": "Partial",
    "summary": "Rows of four consecutive numbers can't have a ratio equal to any square from 4 to 81, in one Lean proof.",
    "link": "https://github.com/VibesCode/VibesCode-Math/blob/main/erdos-686-rows-of-four/RESULT.md",
+   "idea": "A row of four is a square minus one, so the equation factors as (sV − U)(sV + U) = s² − 1, which leaves no room for s ≤ 9.",
+   "speedup": null,
    "tokens": "6.8M"
   }
  ]

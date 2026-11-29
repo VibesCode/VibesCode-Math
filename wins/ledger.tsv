@@ -1,29 +1,30 @@
-# One line per win. Tab-separated: date, field, id, kind, folder, tokens, what is new.
+# One line per win. Tab-separated: date, field, id, kind, folder, tokens, what is new, idea, speedup.
 # field is the area of science, for example Mathematics.
 # kind is one of: Proof, Partial, Certified computation, Computation, Search bound.
 # tokens is the measured figure from TOKENS.md for the session that found it, "shared" when one figure covers several lines, or "not recorded".
-date	field	id	kind	folder	tokens	new
-2026-11-27	Mathematics	Ono Cor. 1.2	Proof	tan-arctan-explicit	45.6M	tan(arctan 1 + ⋯ + arctan n) is never a whole number for n ≥ 5 outside a known exceptional set, with Ono's unstated n₀ pinned to 5, in Lean.
-2026-11-27	Mathematics	Erdős 707	Partial	erdos-707	20.8M	Mueller's sets {0, 1, 3, 11} and {0, 1, 4, 11} can't sit inside a perfect difference set of even order, in Lean, with Hall's multiplier theorem.
-2026-11-27	Mathematics	Huber Sidon	Certified computation	huber-sidon	19.4M	The largest Sidon set among the multinomial coefficients has size 83, 96 and 119 for n = 16, 17, 18.
-2026-11-27	Mathematics	Crystal uniqueness	Partial	crystal-uniqueness	51.9M	Three results that rule out a number being a crystal in two places, for the cases stated.
-2026-11-27	Mathematics	OEIS A135508	Partial	oeis-a135508	11.0M	McEachen's conjecture holds for an infinite family of primes, in Lean, and for every prime below 160,000.
-2026-11-27	Mathematics	Sorting networks	Proof	sorting-network-size	13.2M	Van Voorhis's 1972 lower bound on the size of sorting networks, checked in Lean; we found no earlier formal proof.
-2026-11-27	Mathematics	OEIS A245212	Partial	oeis-a245212	8.3M	The σ(n) conjecture is proved in Lean when the odd part of n has no repeated prime factor.
-2026-11-27	Mathematics	OEIS A120121–A120123	Proof	oeis-a120121	14.5M shared	139968 is the largest term in all three entries.
-2026-11-27	Mathematics	OEIS A379397–A379400	Proof	oeis-a379397	5.0M	The lists of numbers with exactly 2 to 5 ways of being written as a sum of up to nine positive cubes are complete.
-2026-11-27	Mathematics	OEIS A066494 / A066516	Proof	oeis-a066494	8.0M	Both lists are complete, with no Riemann hypothesis needed.
-2026-11-27	Mathematics	OEIS A058627	Computation	oeis-a058627	14.5M shared	The 15 known numbers with φ(n) equal to the product of their digits are all of them.
-2026-11-27	Mathematics	CA(179; 3, 39, 4)	Computation	covering-array-ca179	26.9M shared	A covering array with 179 rows, one fewer than the best known.
-2026-11-27	Mathematics	CA(216; 3, 11, 5)	Computation	covering-array-ca216	26.9M shared	A covering array with 216 rows, two fewer than the best we found published.
-2026-11-27	Mathematics	OEIS A392801 / A262783	Computation	oeis-a392801	73.8M shared	The 14th term, past a search bound that stood since 2018.
-2026-11-27	Mathematics	OEIS A073614	Computation	oeis-a073614	73.8M shared	Two new terms, a(23) and a(24), and no others up to 10^13.
-2026-11-27	Mathematics	OEIS A224241	Computation	oeis-a224241	73.8M shared	Three new terms below 1.4·10^12.
-2026-11-27	Mathematics	OEIS A226472	Computation	oeis-a226472	73.8M shared	Three new terms below 10^11.
-2026-11-27	Mathematics	Erdős 261(ii)	Search bound	erdos-261	17.5M	The statement holds for every n up to a million.
-2026-11-28	Mathematics	OEIS A263546	Computation	oeis-prime-index-sums	30.5M shared	Thirteen new terms, complete up to all primes below 10^13.
-2026-11-28	Mathematics	OEIS A263076	Computation	oeis-prime-index-sums	30.5M shared	Two new terms, complete up to π(10^13).
-2026-11-28	Mathematics	OEIS A153022	Computation	oeis-prime-index-sums	30.5M shared	As we read the definition, three listed terms don't fit it, and the true next term is 41425567038.
-2026-11-28	Mathematics	Sun, p + 2^x + 47·2^y	Computation	sun-p-2x-k2y	24.7M	Exactly 143 exceptions below 10^10, where one was known.
-2026-11-28	Mathematics	Erdős 686 and 677	Search bound	erdos-686-677	13.0M	No solutions up to 10^1000 for 686 (N = 4 and 25) and up to 10^100 for 677, in the ranges stated.
-2026-11-29	Mathematics	Erdős 686, rows of four	Partial	erdos-686-rows-of-four	6.8M	Rows of four consecutive numbers can't have a ratio equal to any square from 4 to 81, in one Lean proof.
+# idea (optional): the key mathematical idea in one plain sentence. speedup (optional): only a measured comparison against a plain method with matching answers; never an estimate.
+date	field	id	kind	folder	tokens	new	idea	speedup
+2026-11-27	Mathematics	Ono Cor. 1.2	Proof	tan-arctan-explicit	45.6M	tan(arctan 1 + ⋯ + arctan n) is never a whole number for n ≥ 5 outside a known exceptional set, with Ono's unstated n₀ pinned to 5, in Lean.	Two distinct primes above 2n that divide numbers of the form 1 + k² rule out a whole-number value outside the exceptional set; twelve explicit primes cover small n and a Chebyshev-type count covers the rest.	
+2026-11-27	Mathematics	Erdős 707	Partial	erdos-707	20.8M	Mueller's sets {0, 1, 3, 11} and {0, 1, 4, 11} can't sit inside a perfect difference set of even order, in Lean, with Hall's multiplier theorem.	Baer's polarity argument and Hall's multiplier theorem each force an extra element into the set, and that element repeats a difference.	
+2026-11-27	Mathematics	Huber Sidon	Certified computation	huber-sidon	19.4M	The largest Sidon set among the multinomial coefficients has size 83, 96 and 119 for n = 16, 17, 18.	Explicit sets give the lower bounds; the upper bounds are SAT unsatisfiability proofs, each verified by an independent proof checker.	
+2026-11-27	Mathematics	Crystal uniqueness	Partial	crystal-uniqueness	51.9M	Three results that rule out a number being a crystal in two places, for the cases stated.	A Lean-checked reduction, then lower bounds for linear forms in logarithms with Baker–Davenport reduction, and a Pell equation for the chain k = 4.	
+2026-11-27	Mathematics	OEIS A135508	Partial	oeis-a135508	11.0M	McEachen's conjecture holds for an infinite family of primes, in Lean, and for every prime below 160,000.	A prime p can divide the product only through the factor added at step p − 2, which reduces the question to whether small primes divide early terms.	
+2026-11-27	Mathematics	Sorting networks	Proof	sorting-network-size	13.2M	Van Voorhis's 1972 lower bound on the size of sorting networks, checked in Lean; we found no earlier formal proof.	Follow the smallest input through the network: some wire's path meets at least ⌈log₂ n⌉ comparators, and removing it leaves a sorting network on n − 1 wires.	
+2026-11-27	Mathematics	OEIS A245212	Partial	oeis-a245212	8.3M	The σ(n) conjecture is proved in Lean when the odd part of n has no repeated prime factor.	A parity argument: both sides are built from multiplicative functions, and when the odd part is squarefree one side is odd and the other even.	
+2026-11-27	Mathematics	OEIS A120121–A120123	Proof	oeis-a120121	14.5M shared	139968 is the largest term in all three entries.	The digit product and digit sum depend only on which digits occur, so the search runs over digit multisets instead of numbers, up to a proved bound of 84 digits.	
+2026-11-27	Mathematics	OEIS A379397–A379400	Proof	oeis-a379397	5.0M	The lists of numbers with exactly 2 to 5 ways of being written as a sum of up to nine positive cubes are complete.	Dickson's eight-cubes theorem bounds how large such numbers can be, so an exact finite count settles each list.	
+2026-11-27	Mathematics	OEIS A066494 / A066516	Proof	oeis-a066494	8.0M	Both lists are complete, with no Riemann hypothesis needed.	Explicit bounds on prime gaps and on n/φ(n) rule out every n from 688,383 on, and a computation covers the rest.	
+2026-11-27	Mathematics	OEIS A058627	Computation	oeis-a058627	14.5M shared	The 15 known numbers with φ(n) equal to the product of their digits are all of them.	n/φ(n) stays below 8.2586 when every prime factor p has p − 1 built from 2, 3, 5 and 7, which caps n at 41 digits and makes the search finite.	
+2026-11-27	Mathematics	CA(179; 3, 39, 4)	Computation	covering-array-ca179	26.9M shared	A covering array with 179 rows, one fewer than the best known.		
+2026-11-27	Mathematics	CA(216; 3, 11, 5)	Computation	covering-array-ca216	26.9M shared	A covering array with 216 rows, two fewer than the best we found published.		
+2026-11-27	Mathematics	OEIS A392801 / A262783	Computation	oeis-a392801	73.8M shared	The 14th term, past a search bound that stood since 2018.	Closed Möbius formulas count and sum the squarefree numbers up to X exactly, with no sieve.	
+2026-11-27	Mathematics	OEIS A073614	Computation	oeis-a073614	73.8M shared	Two new terms, a(23) and a(24), and no others up to 10^13.		
+2026-11-27	Mathematics	OEIS A224241	Computation	oeis-a224241	73.8M shared	Three new terms below 1.4·10^12.		
+2026-11-27	Mathematics	OEIS A226472	Computation	oeis-a226472	73.8M shared	Three new terms below 10^11.		
+2026-11-27	Mathematics	Erdős 261(ii)	Search bound	erdos-261	17.5M	The statement holds for every n up to a million.	Each representation is a sequence of doubling steps that has to reach zero, so a search can follow the steps exactly.	
+2026-11-28	Mathematics	OEIS A263546	Computation	oeis-prime-index-sums	30.5M shared	Thirteen new terms, complete up to all primes below 10^13.		
+2026-11-28	Mathematics	OEIS A263076	Computation	oeis-prime-index-sums	30.5M shared	Two new terms, complete up to π(10^13).		
+2026-11-28	Mathematics	OEIS A153022	Computation	oeis-prime-index-sums	30.5M shared	As we read the definition, three listed terms don't fit it, and the true next term is 41425567038.		
+2026-11-28	Mathematics	Sun, p + 2^x + 47·2^y	Computation	sun-p-2x-k2y	24.7M	Exactly 143 exceptions below 10^10, where one was known.		
+2026-11-28	Mathematics	Erdős 686 and 677	Search bound	erdos-686-677	13.0M	No solutions up to 10^1000 for 686 (N = 4 and 25) and up to 10^100 for 677, in the ranges stated.	Any large solution would be an unusually good rational approximation of a fixed root, and continued fractions list every such candidate.	
+2026-11-29	Mathematics	Erdős 686, rows of four	Partial	erdos-686-rows-of-four	6.8M	Rows of four consecutive numbers can't have a ratio equal to any square from 4 to 81, in one Lean proof.	A row of four is a square minus one, so the equation factors as (sV − U)(sV + U) = s² − 1, which leaves no room for s ≤ 9.	
