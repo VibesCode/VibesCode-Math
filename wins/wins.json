@@ -1,20 +1,20 @@
 {
- "total": 24,
+ "total": 27,
  "latest": "2026-11-29",
  "by_field": {
-  "Mathematics": 24
+  "Mathematics": 27
  },
  "by_kind": {
   "Proof": 5,
   "Partial": 5,
   "Certified computation": 1,
-  "Computation": 11,
-  "Search bound": 2
+  "Computation": 13,
+  "Search bound": 3
  },
  "by_date": {
   "2026-11-27": 18,
   "2026-11-28": 5,
-  "2026-11-29": 1
+  "2026-11-29": 4
  },
  "wins": [
   {
@@ -304,6 +304,42 @@
    "idea": "A row of four is a square minus one, so the equation factors as (sV − U)(sV + U) = s² − 1, which leaves no room for s ≤ 9.",
    "speedup": null,
    "tokens": "6.8M"
+  },
+  {
+   "date": "2026-11-29",
+   "field": "Mathematics",
+   "title": "Erdős 938",
+   "kind": "Computation",
+   "summary": "There are exactly 346 progressions of three consecutive powerful numbers below 10^19, where 31 below 10^16 was the furthest count we found.",
+   "checked_by": "Two separately written enumerations give identical lists, and their counts of powerful numbers match OEIS A118896; every progression rechecked on its own.",
+   "link": "https://github.com/VibesCode/VibesCode-Math/blob/main/erdos-938/RESULT.md",
+   "idea": "Every powerful number is a²b³ in one way with b squarefree, so they can be listed directly instead of tested one by one.",
+   "speedup": null,
+   "tokens": "27.7M shared"
+  },
+  {
+   "date": "2026-11-29",
+   "field": "Mathematics",
+   "title": "Erdős 137, k = 4 and 5",
+   "kind": "Search bound",
+   "summary": "No product of 4 or 5 consecutive positive integers with largest factor at most 10^18 is powerful.",
+   "checked_by": "Two separately written programs agree up to 10^18, a third up to 10^16; a search bound, not a proof.",
+   "link": "https://github.com/VibesCode/VibesCode-Math/blob/main/erdos-137/RESULT.md",
+   "idea": "A prime from 5 up divides at most one of five consecutive numbers, so every member must be powerful apart from its 2s and 3s, and up to 10^18 the only run of four such numbers is 1, 2, 3, 4.",
+   "speedup": null,
+   "tokens": "27.7M shared"
+  },
+  {
+   "date": "2026-11-29",
+   "field": "Mathematics",
+   "title": "Erdős 931",
+   "kind": "Computation",
+   "summary": "For runs of length 3 to 12 with n1 ≤ 10^7 and n2 ≤ 1.1·10^8, exactly 257 pairs of runs have products with the same prime factors.",
+   "checked_by": "Two separately written programs, and a third variant, give the same 257 pairs.",
+   "link": "https://github.com/VibesCode/VibesCode-Math/blob/main/erdos-931/RESULT.md",
+   "idea": "Every prime of the second run must divide the first run, so the second run consists of smooth numbers and a hash of the prime set filters candidates quickly.",
+   "speedup": null,
+   "tokens": "27.7M shared"
   }
  ]
 }

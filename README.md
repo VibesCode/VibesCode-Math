@@ -4,7 +4,7 @@
 
 **Open problems in number theory and combinatorics, worked on with AI and checked by machines that can't be fooled.**
 
-[![Results](https://img.shields.io/badge/results-24-2ea44f)](#results-at-a-glance)
+[![Results](https://img.shields.io/badge/results-27-2ea44f)](#results-at-a-glance)
 [![check](https://github.com/VibesCode/VibesCode-Math/actions/workflows/check.yml/badge.svg)](https://github.com/VibesCode/VibesCode-Math/actions/workflows/check.yml)
 [![Lean 4](https://img.shields.io/badge/Lean_4-v4.33.1-4051b5)](lean-toolchain)
 [![Mathlib](https://img.shields.io/badge/Mathlib-v4.33.1-4051b5)](lake-manifest.json)
@@ -59,7 +59,7 @@ Every result here comes with something you can rerun yourself: a Lean 4 proof th
 | [Erdős 686 and 677](erdos-686-677/RESULT.md) | No solutions up to 10^1000 (686, N = 4 and 25) and 10^100 (677) for the ranges stated. | 🔍 Search bound |  |
 
 <!-- wins-count -->
-**24 results so far**, the latest on 2026-11-29. Every one, by date, is in [WINS.md](WINS.md).
+**27 results so far**, the latest on 2026-11-29. Every one, by date, is in [WINS.md](WINS.md).
 <!-- /wins-count -->
 
 The exact claims, with every caveat and credit, are in [Full claims](#full-claims) below and in each result's own write-up.
@@ -156,6 +156,7 @@ Each cell is tokens processed, with the output tokens (written by the model, rea
 | Erdős 261(ii), n ≤ 10^6 | **17.5M** (95k out) | 15.3M (69k out) | 2.1M (21k out) | 0.1M (5k out) | not used |
 | Erdős 686, rows of four | **6.8M** (36k out) | 6.6M (36k out) | 0.2M (1k out) | not used | not used |
 | Erdős 686 and 677 search bounds | **13.0M** (87k out) | 10.9M (70k out) | 2.1M (16k out) | <0.1M (1k out) | not used |
+| Erdős 938, 137 (k = 4, 5) and 931 | **27.7M** (135k out) | 22.6M (89k out) | 5.0M (41k out) | 0.1M (5k out) | not used |
 
 One session found A226472, A073614, A392801/A262783 and A224241 and also worked on other problems that gave no result here, so that figure is shared and covers the whole session. The same holds for the Sun row, whose session also tested other OEIS claims, and the A263546/A263076/A153022 row, whose session also scanned other entries with no result here (see [TOKENS.md](TOKENS.md)).
 
@@ -210,6 +211,9 @@ erdos-261/             write-up, three search programs, an exact Python check, a
 VibesCodeMath/Erdos686RowsOfFour/   Challenge, Solution, Verify for the Erdős 686 rows-of-four result
 erdos-686-rows-of-four/  write-up and a plain search check with its log
 erdos-686-677/         write-up, three search programs with controls, and logs (no Lean)
+erdos-938/             write-up, two enumerations, a separate per-progression check, a brute force, and logs (no Lean)
+erdos-137/             write-up, three search programs, a brute force, and logs (no Lean)
+erdos-931/             write-up, three search programs, a Python check, and logs (no Lean)
 oeis-a392801/          write-up, three scan programs, the exact Möbius formula check, and logs (no Lean)
 sun-p-2x-k2y/          write-up, the k = 47 list, three search programs, exact Python checks, and logs (no Lean)
 oeis-prime-index-sums/ write-up for A263546, A263076 and A153022, the scan programs, exact Python checks, and logs (no Lean)

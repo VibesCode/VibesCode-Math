@@ -1,16 +1,19 @@
 # Every result, by date
 
-**24 results** so far: 5 proof, 5 partial, 1 certified computation, 11 computation, 2 search bound.
+**27 results** so far: 5 proof, 5 partial, 1 certified computation, 13 computation, 3 search bound.
 
-By field: Mathematics 24.
+By field: Mathematics 27.
 
 Each line links to the folder with the code, the logs and the write-up. The labels mean the same as on the [front page](README.md#how-to-read-the-labels). Token figures are measured, from [TOKENS.md](TOKENS.md); "shared" means one figure covers several lines. Where a line has an *Idea*, it is the key step in one sentence; a *Speed-up* appears only where it was measured against a plain method that gave the same answers. The same list, for programs and websites, is in [wins/wins.json](wins/wins.json).
 
-## 2026-11-29 (1)
+## 2026-11-29 (4)
 
 | Result | Field | What is new | Kind | Tokens |
 | --- | --- | --- | --- | --- |
 | [Erdős 686, rows of four](erdos-686-rows-of-four/RESULT.md) | Mathematics | Rows of four consecutive numbers can't have a ratio equal to any square from 4 to 81, in one Lean proof.<br>*Checked by:* Lean kernel, standard axioms only.<br>*Idea:* A row of four is a square minus one, so the equation factors as (sV − U)(sV + U) = s² − 1, which leaves no room for s ≤ 9. | 🧩 Partial | 6.8M |
+| [Erdős 938](erdos-938/RESULT.md) | Mathematics | There are exactly 346 progressions of three consecutive powerful numbers below 10^19, where 31 below 10^16 was the furthest count we found.<br>*Checked by:* Two separately written enumerations give identical lists, and their counts of powerful numbers match OEIS A118896; every progression rechecked on its own.<br>*Idea:* Every powerful number is a²b³ in one way with b squarefree, so they can be listed directly instead of tested one by one. | 🔢 Computation | 27.7M shared |
+| [Erdős 137, k = 4 and 5](erdos-137/RESULT.md) | Mathematics | No product of 4 or 5 consecutive positive integers with largest factor at most 10^18 is powerful.<br>*Checked by:* Two separately written programs agree up to 10^18, a third up to 10^16; a search bound, not a proof.<br>*Idea:* A prime from 5 up divides at most one of five consecutive numbers, so every member must be powerful apart from its 2s and 3s, and up to 10^18 the only run of four such numbers is 1, 2, 3, 4. | 🔍 Search bound | 27.7M shared |
+| [Erdős 931](erdos-931/RESULT.md) | Mathematics | For runs of length 3 to 12 with n1 ≤ 10^7 and n2 ≤ 1.1·10^8, exactly 257 pairs of runs have products with the same prime factors.<br>*Checked by:* Two separately written programs, and a third variant, give the same 257 pairs.<br>*Idea:* Every prime of the second run must divide the first run, so the second run consists of smooth numbers and a hash of the prime set filters candidates quickly. | 🔢 Computation | 27.7M shared |
 
 ## 2026-11-28 (5)
 

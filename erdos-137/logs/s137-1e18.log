@@ -1,0 +1,7 @@
+NEAR k=4 n=1 e2=3 e3=1
+X=1e18 powerful-coprime-to-6 candidates=149779668 windows of {2,3}-powerful=1 solutions=0
+EXIT
+X=1e18 powerful-coprime-to-6 candidates=149484246 windows of {2,3}-powerful=0 solutions=0
+EXIT
+X=1e18 powerful-coprime-to-6 candidates=149414647 windows of {2,3}-powerful=0 solutions=0
+EXIT
