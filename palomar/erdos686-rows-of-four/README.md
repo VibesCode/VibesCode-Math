@@ -24,7 +24,7 @@ The limit s ≤ 9 belongs to this argument, not to the truth: some larger square
 
 ## Checking
 
-`Challenge.lean` holds the statement and `Solution.lean` the proof. `scripts/verify-comparator.sh` runs `lake comparator` with the kernels bundled in the Lean toolchain (Lean, NanoDa and con-ron), as Palomar does.
+`Challenge.lean` holds the statement and `Solution.lean` the proof. `scripts/verify-comparator.sh` is a supplementary local check: it runs `lake comparator` with the kernels bundled in the Lean toolchain (Lean, NanoDa and con-ron). Palomar's own check uses its pinned kernel releases and its own protected Comparator configuration.
 
 ## Credits
 
