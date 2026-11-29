@@ -21,11 +21,11 @@ for t in erdos686_rows_of_four_check Erdos686RowsOfFour.second_translation_holds
   echo "$out" | grep -q "'$t' depends on axioms: \[propext, Classical.choice, Quot.sound\]" \
     && echo "$t: ok, standard axioms only" || { echo "$t: unexpected axioms"; exit 1; }
 done
-python3 oeis-a135508/scripts/fidelity.py | diff -q - oeis-a135508/scripts/fidelity.out >/dev/null && echo "A135508 definition check: ok"
-python3 oeis-a245212/scripts/fidelity.py | diff -q - oeis-a245212/scripts/fidelity.out >/dev/null && echo "A245212 definition check: ok"
+python3 oeis-a135508/scripts/fidelity.py | diff -q - oeis-a135508/scripts/fidelity.out >/dev/null && echo "A135508 definition check: ok" || { echo "A135508 definition check FAILED"; exit 1; }
+python3 oeis-a245212/scripts/fidelity.py | diff -q - oeis-a245212/scripts/fidelity.out >/dev/null && echo "A245212 definition check: ok" || { echo "A245212 definition check FAILED"; exit 1; }
 echo "== Definitions match Ono's paper =="
 python3 tan-arctan-explicit/scripts/fidelity.py | diff -q - tan-arctan-explicit/scripts/fidelity.out >/dev/null \
-  && echo "fidelity: A_n, B_n reproduce Ono's Table 1 and Remark 3.3"
+  && echo "fidelity: A_n, B_n reproduce Ono's Table 1 and Remark 3.3" || { echo "fidelity FAILED"; exit 1; }
 echo "== tan(arctan 1 + ... + arctan n), 5 <= n <= 10^6 =="
 cc -O2 -o "$T/tancheck" tan-arctan-sum/check/tancheck.c -lm
 got=$("$T/tancheck" 1000000 2>&1 | grep "^N="); want=$(grep '^N=' tan-arctan-sum/check/run_1e6.log)

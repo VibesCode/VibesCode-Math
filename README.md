@@ -43,7 +43,7 @@ Every result here comes with something you can rerun yourself: a Lean 4 proof th
 | [OEIS A379397–A379400](oeis-a379397/RESULT.md) | Numbers with exactly 2 to 5 ways of being written as nine cubes: the lists are complete. | ✅ Proved + exact search |  |
 | [OEIS A066494 / A066516](oeis-a066494/RESULT.md) | Both lists are complete, with no Riemann hypothesis needed. | ✅ Proved + exact search |  |
 | [OEIS A058627](oeis-a058627/RESULT.md) | The 15 known numbers with φ(n) = product of digits are all of them. | 🔢 Computed, complete list |  |
-| [Covering array CA(179; 3, 39, 4)](covering-array-ca179/RESULT.md) | A test plan one run shorter than the best known (179 instead of 180). | 🔢 Verified array |  |
+| [Covering array CA(179; 3, 39, 4)](covering-array-ca179/RESULT.md) | A test plan one run shorter than the best known on 2026-11-27 (179 instead of 180). | 🔢 Verified array |  |
 | [Covering array CA(216; 3, 11, 5)](covering-array-ca216/RESULT.md) | A test plan with 216 runs, shorter than the 218 we found published. | 🔢 Verified array |  |
 | [OEIS A392801 / A262783](oeis-a392801/RESULT.md) | The 14th term, past a bound that stood since 2018. | 🔢 Computed |  |
 | [OEIS A073614](oeis-a073614/RESULT.md) | Two new terms, a(23) and a(24), and nothing else up to 10^13. | 🔢 Computed |  |
@@ -170,6 +170,8 @@ lake build
 
 `lake build` prints the axioms of each result's `Verify.lean` check, and every one should read `[propext, Classical.choice, Quot.sound]`. The only `sorry`s are in the `Challenge.lean` files, which hold the statements on their own. Some results take cited theorems as explicit hypotheses of the Lean statement (Dickson's theorem for A379397–A379400; Dusart's and Rosser–Schoenfeld's bounds for A066494/A066516). Those hypotheses are visible in the statements and are not axioms.
 
+What `check.sh` covers: it rebuilds every Lean proof in full and checks each printed axiom list. For the computations it reruns the exact checks of each claimed value, and reruns every search program on a smaller range where the answers are known, comparing with the expected output. The full searches take from minutes to days, so they are not rerun there. Their commands and complete logs are in each result's folder, and each write-up says which separately written programs agree on the full range. The same script also runs on GitHub on every push, from a clean checkout ([`.github/workflows/check.yml`](.github/workflows/check.yml)).
+
 Memory: the A135508 proof has the Lean kernel check a finite table, which needs about 10 GB of free memory. Everything else builds in ordinary memory.
 
 The four [registered proofs](#registered-proofs) are also packaged on their own under [`palomar/`](palomar/). Each package uses Lean v4.35.0 and Mathlib only, with any formal-conjectures definitions copied in verbatim, and is checked with `lake comparator` (see its README). Each is a separate Lake project from the one at the repository root.
@@ -218,6 +220,7 @@ sorting-network-size/  write-up and an independent Python check with its output
 covering-array-ca179/  the array CA(179; 3, 39, 4), its hash, two standalone checkers and the write-up (no Lean)
 covering-array-ca216/  the array CA(216; 3, 11, 5), its hash, two standalone checkers and the write-up (no Lean)
 check.sh               reruns everything
+.github/workflows/     runs check.sh on GitHub on every push
 TOKENS.md              measured token usage and models for each result
 WINS.md                every result by date, generated from wins/ledger.tsv
 wins/                  the ledger (one line per result), wins.json (the same list for programs), and the script that checks them and writes WINS.md

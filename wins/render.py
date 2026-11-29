@@ -13,7 +13,7 @@ KINDS = ["Proof", "Partial", "Certified computation", "Computation", "Search bou
 ICON = {"Proof": "✅", "Partial": "🧩", "Certified computation": "🧾",
         "Computation": "🔢", "Search bound": "🔍"}
 REPO = "https://github.com/VibesCode/VibesCode-Math/blob/main/"
-COLS = ["date", "field", "id", "kind", "folder", "tokens", "new", "idea", "speedup"]
+COLS = ["date", "field", "id", "kind", "folder", "tokens", "new", "checked", "idea", "speedup"]
 
 def fail(msg):
     print("ledger: " + msg); sys.exit(1)
@@ -50,6 +50,8 @@ def load():
         for k in ("idea", "speedup"):
             if r[k] and not r[k].endswith("."):
                 fail(f"line {n}: {k} must be one full sentence or empty")
+        if not r["checked"].endswith("."):
+            fail(f"line {n}: 'checked' must say in one sentence what checks the claim")
         if r["id"] in seen:
             fail(f"line {n}: duplicate id {r['id']!r}")
         seen.add(r["id"])
@@ -60,7 +62,7 @@ def load():
     return rows
 
 def cell(r):
-    s = r["new"]
+    s = r["new"] + f"<br>*Checked by:* {r['checked']}"
     if r["idea"]:
         s += f"<br>*Idea:* {r['idea']}"
     if r["speedup"]:
@@ -96,7 +98,7 @@ def wins_json(rows):
         "by_kind": {k: v for k, v in ((k, by("kind").get(k, 0)) for k in KINDS) if v},
         "by_date": by("date"),
         "wins": [{"date": r["date"], "field": r["field"], "title": r["id"], "kind": r["kind"],
-                  "summary": r["new"], "link": REPO + r["folder"] + "/RESULT.md",
+                  "summary": r["new"], "checked_by": r["checked"], "link": REPO + r["folder"] + "/RESULT.md",
                   "idea": r["idea"] or None, "speedup": r["speedup"] or None,
                   "tokens": r["tokens"]} for r in rows],
     }
