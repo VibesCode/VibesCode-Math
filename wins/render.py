@@ -114,6 +114,39 @@ def readme(text, rows):
         fail("README needs exactly one <!-- wins-count --> ... <!-- /wins-count --> block")
     return new
 
+def section(text, title):
+    m = re.search(r"^## " + re.escape(title) + r"\n(.*?)(?=^## )", text, flags=re.S | re.M)
+    if not m:
+        fail(f"README has no '## {title}' section")
+    return m.group(1)
+
+def surfaces(rows, readme_text):
+    """Every ledger line must show up on every page that lists results."""
+    tokens = open(os.path.join(ROOT, "TOKENS.md"), encoding="utf-8").read()
+    glance, claims = section(readme_text, "Results at a glance"), section(readme_text, "Full claims")
+    cost = section(readme_text, "What each result cost to find")
+    glance_rows = [l for l in glance.split("\n") if l.startswith("| [")]
+    if len(glance_rows) != len(rows):
+        fail(f"'Results at a glance' has {len(glance_rows)} rows, the ledger has {len(rows)}")
+    claim_rows = [l for l in claims.split("\n") if l.startswith("| [")]
+    if len(claim_rows) != len(rows):
+        fail(f"'Full claims' has {len(claim_rows)} rows, the ledger has {len(rows)}")
+    n_claimed = sum(int(x) for x in re.findall(r"</b> \((\d+)\)</summary>", claims))
+    if n_claimed != len(rows):
+        fail(f"the 'Full claims' section headers add up to {n_claimed}, the ledger has {len(rows)}")
+    for r in rows:
+        link = f"]({r['folder']}/RESULT.md)"
+        if link not in glance:
+            fail(f"{r['id']}: {r['folder']} missing from 'Results at a glance'")
+        if link not in claims:
+            fail(f"{r['id']}: {r['folder']} missing from 'Full claims'")
+        if r["tokens"] != "not recorded":
+            fig = r["tokens"].split()[0]
+            if f"| {fig} |" not in tokens:
+                fail(f"{r['id']}: token figure {fig} not in TOKENS.md")
+            if f"**{fig}**" not in cost:
+                fail(f"{r['id']}: token figure {fig} not in the README cost table")
+
 def main():
     rows = load()
     wp, rp = os.path.join(ROOT, "WINS.md"), os.path.join(ROOT, "README.md")
@@ -121,6 +154,7 @@ def main():
     want_w, want_j = wins_md(rows), wins_json(rows)
     old_r = open(rp, encoding="utf-8").read()
     want_r = readme(old_r, rows)
+    surfaces(rows, want_r)
     if "--check" in sys.argv:
         have_w = open(wp, encoding="utf-8").read() if os.path.exists(wp) else ""
         have_j = open(jp, encoding="utf-8").read() if os.path.exists(jp) else ""
