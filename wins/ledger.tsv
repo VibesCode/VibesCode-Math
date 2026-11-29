@@ -1,0 +1,28 @@
+# One line per win. Tab-separated: date, id, kind, folder, tokens, what is new.
+# kind is one of: Proof, Partial, Certified computation, Computation, Search bound.
+# tokens is the measured figure from TOKENS.md for the session that found it, "shared" when one figure covers several lines, or "not recorded".
+date	id	kind	folder	tokens	new
+2026-11-27	Ono Cor. 1.2	Proof	tan-arctan-explicit	45.6M	tan(arctan 1 + ⋯ + arctan n) is never a whole number for n ≥ 5 outside a known exceptional set, with Ono's unstated n₀ pinned to 5, in Lean.
+2026-11-27	Erdős 707	Partial	erdos-707	20.8M	Mueller's sets {0, 1, 3, 11} and {0, 1, 4, 11} can't sit inside a perfect difference set of even order, in Lean, with Hall's multiplier theorem.
+2026-11-27	Huber Sidon	Certified computation	huber-sidon	19.4M	The largest Sidon set among the multinomial coefficients has size 83, 96 and 119 for n = 16, 17, 18.
+2026-11-27	Crystal uniqueness	Partial	crystal-uniqueness	51.9M	Three results that rule out a number being a crystal in two places, for the cases stated.
+2026-11-27	OEIS A135508	Partial	oeis-a135508	11.0M	McEachen's conjecture holds for an infinite family of primes, in Lean, and for every prime below 160,000.
+2026-11-27	Sorting networks	Proof	sorting-network-size	13.2M	Van Voorhis's 1972 lower bound on the size of sorting networks, checked in Lean; we found no earlier formal proof.
+2026-11-27	OEIS A245212	Partial	oeis-a245212	8.3M	The σ(n) conjecture is proved in Lean when the odd part of n has no repeated prime factor.
+2026-11-27	OEIS A120121–A120123	Proof	oeis-a120121	14.5M shared	139968 is the largest term in all three entries.
+2026-11-27	OEIS A379397–A379400	Proof	oeis-a379397	5.0M	The lists of numbers with exactly 2 to 5 ways of being written as a sum of up to nine positive cubes are complete.
+2026-11-27	OEIS A066494 / A066516	Proof	oeis-a066494	8.0M	Both lists are complete, with no Riemann hypothesis needed.
+2026-11-27	OEIS A058627	Computation	oeis-a058627	14.5M shared	The 15 known numbers with φ(n) equal to the product of their digits are all of them.
+2026-11-27	CA(179; 3, 39, 4)	Computation	covering-array-ca179	26.9M shared	A covering array with 179 rows, one fewer than the best known.
+2026-11-27	CA(216; 3, 11, 5)	Computation	covering-array-ca216	26.9M shared	A covering array with 216 rows, two fewer than the best we found published.
+2026-11-27	OEIS A392801 / A262783	Computation	oeis-a392801	73.8M shared	The 14th term, past a search bound that stood since 2018.
+2026-11-27	OEIS A073614	Computation	oeis-a073614	73.8M shared	Two new terms, a(23) and a(24), and no others up to 10^13.
+2026-11-27	OEIS A224241	Computation	oeis-a224241	73.8M shared	Three new terms below 1.4·10^12.
+2026-11-27	OEIS A226472	Computation	oeis-a226472	73.8M shared	Three new terms below 10^11.
+2026-11-27	Erdős 261(ii)	Search bound	erdos-261	17.5M	The statement holds for every n up to a million.
+2026-11-28	OEIS A263546	Computation	oeis-prime-index-sums	30.5M shared	Thirteen new terms, complete up to all primes below 10^13.
+2026-11-28	OEIS A263076	Computation	oeis-prime-index-sums	30.5M shared	Two new terms, complete up to π(10^13).
+2026-11-28	OEIS A153022	Computation	oeis-prime-index-sums	30.5M shared	As we read the definition, three listed terms don't fit it, and the true next term is 41425567038.
+2026-11-28	Sun, p + 2^x + 47·2^y	Computation	sun-p-2x-k2y	24.7M	Exactly 143 exceptions below 10^10, where one was known.
+2026-11-28	Erdős 686 and 677	Search bound	erdos-686-677	13.0M	No solutions up to 10^1000 for 686 (N = 4 and 25) and up to 10^100 for 677, in the ranges stated.
+2026-11-29	Erdős 686, rows of four	Partial	erdos-686-rows-of-four	6.8M	Rows of four consecutive numbers can't have a ratio equal to any square from 4 to 81, in one Lean proof.

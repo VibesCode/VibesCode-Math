@@ -57,6 +57,10 @@ Every result here comes with something you can rerun yourself: a Lean 4 proof th
 | [Erdős 686, rows of four](erdos-686-rows-of-four/RESULT.md) | Rows of four consecutive numbers can't have a ratio equal to any square from 4 to 81. One Lean proof for all eight. | ✅ Proved (Lean), partial | |
 | [Erdős 686 and 677](erdos-686-677/RESULT.md) | No solutions up to 10^1000 (686, N = 4 and 25) and 10^100 (677) for the ranges stated. | 🔍 Search bound |  |
 
+<!-- wins-count -->
+**24 results so far**, the latest on 2026-11-29. Every one, by date, is in [WINS.md](WINS.md).
+<!-- /wins-count -->
+
 The exact claims, with every caveat and credit, are in [Full claims](#full-claims) below and in each result's own write-up.
 
 ## Headline result
@@ -215,6 +219,8 @@ covering-array-ca179/  the array CA(179; 3, 39, 4), its hash, two standalone che
 covering-array-ca216/  the array CA(216; 3, 11, 5), its hash, two standalone checkers and the write-up (no Lean)
 check.sh               reruns everything
 TOKENS.md              measured token usage and models for each result
+WINS.md                every result by date, generated from wins/ledger.tsv
+wins/                  the ledger (one line per result) and the script that checks it and writes WINS.md
 palomar/tan-arctan-explicit/   the headline theorem as a standalone package for the Palomar registry
 palomar/erdos707-mueller-sets/  the Erdős 707 result, the same way
 palomar/a135508-partial/       the A135508 partial result, the same way

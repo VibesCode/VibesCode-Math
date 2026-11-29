@@ -1,0 +1,95 @@
+#!/usr/bin/env python3
+"""Check wins/ledger.tsv and write WINS.md and the count on the front page.
+
+  python3 wins/render.py           check the ledger, rewrite WINS.md and the README count
+  python3 wins/render.py --check   check only; fail if WINS.md or the README count is out of date
+"""
+import os, re, sys
+from collections import Counter
+from datetime import date
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+KINDS = ["Proof", "Partial", "Certified computation", "Computation", "Search bound"]
+ICON = {"Proof": "✅", "Partial": "🧩", "Certified computation": "🧾",
+        "Computation": "🔢", "Search bound": "🔍"}
+COLS = ["date", "id", "kind", "folder", "tokens", "new"]
+
+def fail(msg):
+    print("ledger: " + msg); sys.exit(1)
+
+def load():
+    rows, seen = [], set()
+    with open(os.path.join(ROOT, "wins", "ledger.tsv"), encoding="utf-8") as f:
+        lines = [l.rstrip("\n") for l in f if l.strip() and not l.startswith("#")]
+    if lines[0].split("\t") != COLS:
+        fail("header must be: " + " ".join(COLS))
+    for n, line in enumerate(lines[1:], 2):
+        p = line.split("\t")
+        if len(p) != len(COLS):
+            fail(f"line {n}: {len(p)} fields, expected {len(COLS)}")
+        r = dict(zip(COLS, (x.strip() for x in p)))
+        try:
+            date.fromisoformat(r["date"])
+        except ValueError:
+            fail(f"line {n}: bad date {r['date']!r}")
+        if r["kind"] not in KINDS:
+            fail(f"line {n}: kind {r['kind']!r} not one of {KINDS}")
+        if not os.path.isfile(os.path.join(ROOT, r["folder"], "RESULT.md")):
+            fail(f"line {n}: {r['folder']}/RESULT.md does not exist")
+        if not (re.fullmatch(r"[0-9.]+[kM]( shared)?", r["tokens"]) or r["tokens"] == "not recorded"):
+            fail(f"line {n}: tokens {r['tokens']!r} must be a measured figure like 12.3M, '12.3M shared', or 'not recorded'")
+        if not r["id"] or not r["new"].endswith("."):
+            fail(f"line {n}: id must be set and 'new' must be one full sentence")
+        if r["id"] in seen:
+            fail(f"line {n}: duplicate id {r['id']!r}")
+        seen.add(r["id"])
+        rows.append(r)
+    dates = [r["date"] for r in rows]
+    if dates != sorted(dates):
+        fail("lines must be in date order")
+    return rows
+
+def wins_md(rows):
+    c = Counter(r["kind"] for r in rows)
+    out = ["# Every result, by date", "",
+           f"**{len(rows)} results** so far: " +
+           ", ".join(f"{c[k]} {k.lower()}" for k in KINDS if c[k]) + ".", "",
+           "Each line links to the folder with the code, the logs and the write-up. "
+           "The labels mean the same as on the [front page](README.md#how-to-read-the-labels). "
+           "Token figures are measured, from [TOKENS.md](TOKENS.md); \"shared\" means one figure covers several lines.", ""]
+    for d in sorted({r["date"] for r in rows}, reverse=True):
+        day = [r for r in rows if r["date"] == d]
+        out += [f"## {d} ({len(day)})", "", "| Result | What is new | Kind | Tokens |", "| --- | --- | --- | --- |"]
+        for r in day:
+            out.append(f"| [{r['id']}]({r['folder']}/RESULT.md) | {r['new']} | {ICON[r['kind']]} {r['kind']} | {r['tokens']} |")
+        out.append("")
+    out.append("*This page is generated from [wins/ledger.tsv](wins/ledger.tsv) by `python3 wins/render.py`.*")
+    return "\n".join(out) + "\n"
+
+def readme(text, rows):
+    n = len(rows)
+    text = re.sub(r"badge/results-\d+-", f"badge/results-{n}-", text)
+    line = (f"<!-- wins-count -->\n**{n} results so far**, the latest on {rows[-1]['date']}. "
+            f"Every one, by date, is in [WINS.md](WINS.md).\n<!-- /wins-count -->")
+    new, k = re.subn(r"<!-- wins-count -->.*?<!-- /wins-count -->", line, text, flags=re.S)
+    if k != 1:
+        fail("README needs exactly one <!-- wins-count --> ... <!-- /wins-count --> block")
+    return new
+
+def main():
+    rows = load()
+    wp, rp = os.path.join(ROOT, "WINS.md"), os.path.join(ROOT, "README.md")
+    want_w = wins_md(rows)
+    old_r = open(rp, encoding="utf-8").read()
+    want_r = readme(old_r, rows)
+    if "--check" in sys.argv:
+        have_w = open(wp, encoding="utf-8").read() if os.path.exists(wp) else ""
+        if have_w != want_w or old_r != want_r:
+            fail("WINS.md or the README count is out of date; run python3 wins/render.py")
+        print(f"ledger: {len(rows)} results, WINS.md and README count up to date")
+        return
+    open(wp, "w", encoding="utf-8").write(want_w)
+    open(rp, "w", encoding="utf-8").write(want_r)
+    print(f"ledger: {len(rows)} results written")
+
+main()
