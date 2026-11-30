@@ -1,21 +1,21 @@
 {
- "total": 36,
+ "total": 37,
  "latest": "2026-11-30",
  "by_field": {
-  "Mathematics": 36
+  "Mathematics": 37
  },
  "by_kind": {
   "Proof": 10,
   "Partial": 7,
   "Certified computation": 3,
-  "Computation": 14,
+  "Computation": 15,
   "Search bound": 2
  },
  "by_date": {
   "2026-11-27": 18,
   "2026-11-28": 5,
   "2026-11-29": 8,
-  "2026-11-30": 5
+  "2026-11-30": 6
  },
  "wins": [
   {
@@ -316,7 +316,7 @@
    "link": "https://github.com/VibesCode/VibesCode-Math/blob/main/erdos-938/RESULT.md",
    "idea": "Every powerful number is a²b³ in one way with b squarefree, so they can be listed directly instead of tested one by one.",
    "speedup": null,
-   "tokens": "41.2M shared"
+   "tokens": "43.6M shared"
   },
   {
    "date": "2026-11-29",
@@ -328,7 +328,7 @@
    "link": "https://github.com/VibesCode/VibesCode-Math/blob/main/erdos-137/RESULT.md",
    "idea": "A prime from 5 up divides at most one of five consecutive numbers, so every member must be powerful apart from its 2s and 3s, and up to 10^18 the only run of four such numbers is 1, 2, 3, 4.",
    "speedup": null,
-   "tokens": "41.2M shared"
+   "tokens": "43.6M shared"
   },
   {
    "date": "2026-11-29",
@@ -340,7 +340,7 @@
    "link": "https://github.com/VibesCode/VibesCode-Math/blob/main/erdos-931/RESULT.md",
    "idea": "Every prime of the second run must divide the first run, so the second run consists of smooth numbers and a hash of the prime set filters candidates quickly.",
    "speedup": null,
-   "tokens": "41.2M shared"
+   "tokens": "43.6M shared"
   },
   {
    "date": "2026-11-29",
@@ -352,7 +352,7 @@
    "link": "https://github.com/VibesCode/VibesCode-Math/blob/main/erdos-913/RESULT.md",
    "idea": "At most one prime of n(n+1) can appear just once, so n or n + 1 is powerful, and only neighbours of powerful numbers need testing.",
    "speedup": null,
-   "tokens": "41.2M shared"
+   "tokens": "43.6M shared"
   },
   {
    "date": "2026-11-29",
@@ -449,6 +449,18 @@
    "idea": "Adding two circuits that meet in k − 2 elements gives a codeword of weight at most 4, too light to exist.",
    "speedup": null,
    "tokens": "114.3M shared"
+  },
+  {
+   "date": "2026-11-30",
+   "field": "Mathematics",
+   "title": "Erdős 425 / OEIS A400464",
+   "kind": "Computation",
+   "summary": "Ten new terms, A400464(65..74) = 32, 32, 33, 33, 33, 33, 34, 35, 36, 36, the largest sets in {1..n} whose pairwise products all differ; the sequence ended at a(64).",
+   "checked_by": "Three separately written solvers (CP-SAT, MaxSAT, SAT with CaDiCaL) agree; every lower-bound set is checked by a short standard-library script; the upper bounds have no proof certificate.",
+   "link": "https://github.com/VibesCode/VibesCode-Math/blob/main/erdos-425/RESULT.md",
+   "idea": "One clause for each two pairs with the same product turns the question into maximum satisfiability; primes above n/2 meet no clause and can always be added.",
+   "speedup": null,
+   "tokens": "43.6M shared"
   }
  ]
 }

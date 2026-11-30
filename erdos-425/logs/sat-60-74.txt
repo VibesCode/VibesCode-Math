@@ -1,0 +1,15 @@
+60 claimed 30 SAT>=k True valid True |S| 30 SAT>=k+1 False 319s
+61 claimed 31 SAT>=k True valid True |S| 31 SAT>=k+1 False 338s
+62 claimed 31 SAT>=k True valid True |S| 31 SAT>=k+1 False 367s
+63 claimed 31 SAT>=k True valid True |S| 31 SAT>=k+1 False 811s
+64 claimed 31 SAT>=k True valid True |S| 31 SAT>=k+1 False 1068s
+65 claimed 32 SAT>=k True valid True |S| 32 SAT>=k+1 False 2483s
+66 claimed 32 SAT>=k True valid True |S| 32 SAT>=k+1 False 6803s
+67 claimed 33 SAT>=k True valid True |S| 33 SAT>=k+1 False 6487s
+68 claimed 33 SAT>=k True valid True |S| 33 SAT>=k+1 False 3606s
+69 claimed 33 SAT>=k True valid True |S| 33 SAT>=k+1 False 38757s
+70 claimed 33 SAT>=k True valid True |S| 33 SAT>=k+1 False 37999s
+71 claimed 34 SAT>=k True valid True |S| 34 SAT>=k+1 False 40307s
+72 claimed 35 SAT>=k True valid True |S| 35 SAT>=k+1 False 30231s
+73 claimed 36 SAT>=k True valid True |S| 36 SAT>=k+1 False 22911s
+74 claimed 36 SAT>=k True valid True |S| 36 SAT>=k+1 False 36755s

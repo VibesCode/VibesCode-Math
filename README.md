@@ -4,7 +4,7 @@
 
 **Open problems in number theory and combinatorics, worked on with AI and checked by machines that can't be fooled.**
 
-[![Results](https://img.shields.io/badge/results-36-2ea44f)](#results-at-a-glance)
+[![Results](https://img.shields.io/badge/results-37-2ea44f)](#results-at-a-glance)
 [![check](https://github.com/VibesCode/VibesCode-Math/actions/workflows/check.yml/badge.svg)](https://github.com/VibesCode/VibesCode-Math/actions/workflows/check.yml)
 [![Lean 4](https://img.shields.io/badge/Lean_4-v4.33.1-4051b5)](lean-toolchain)
 [![Mathlib](https://img.shields.io/badge/Mathlib-v4.33.1-4051b5)](lake-manifest.json)
@@ -64,6 +64,7 @@ Every result here comes with something you can rerun yourself: a Lean 4 proof th
 | [Erdős 686, least square for rows of four](erdos-686-least-square/RESULT.md) | For rows of four, the smallest square ratio is 2378²: no smaller square works, now proved in Lean. | ✅ Proved (Lean), partial |  |
 | [Oxley's circuit–cocircuit conjecture](oxley-circuit-cocircuit/RESULT.md) | Fu's k = 12 counterexample extends: the conjecture also fails at k = 16, 20, 24 and for infinitely many k. | 🧾 Certified computation + short proof |  |
 | [Erdős 313, eleven primary pseudoperfect numbers](erdos-313/RESULT.md) | At least 11 numbers m have primes whose reciprocals add up to 1 − 1/m, now in Lean without native code, where Lean had 8. | ✅ Proved (Lean), partial |  |
+| [Erdős 425 / OEIS A400464](erdos-425/RESULT.md) | Ten new terms, a(65) to a(74): the largest sets in {1..n} whose products of two distinct elements all differ. The sequence stopped at n = 64. | 🔢 Computed |  |
 | [Erdős 389, least k for n up to 11](erdos-389/RESULT.md) | The least k with n(n+1)⋯(n+k−1) dividing the next k numbers, for every n from 1 to 11, now checked in Lean without native code. | ✅ Proved (Lean), partial |  |
 | [Erdős 1141, members to one million](erdos-1141/RESULT.md) | Exactly 0 and the 41 known numbers up to a million have n − k² prime for every k coprime to n with k² < n; the full list is now checked in Lean. | ✅ Proved (Lean), finite range |  |
 | [Erdős 1148, exceptions to one million](erdos-1148/RESULT.md) | Every n up to a million is x² + y² − z² with all three squares at most n, except 77 known numbers; the exact list is now checked in Lean. | ✅ Proved (Lean), finite range |  |
@@ -71,7 +72,7 @@ Every result here comes with something you can rerun yourself: a Lean 4 proof th
 | [Erdős 340, greedy Sidon data](erdos-340-greedy-sidon/RESULT.md) | The first 128 terms and every difference up to 165, checked in Lean without native code. | ✅ Proved (Lean), data check |  |
 
 <!-- wins-count -->
-**36 results so far**, the latest on 2026-11-30. Every one, by date, is in [WINS.md](WINS.md).
+**37 results so far**, the latest on 2026-11-30. Every one, by date, is in [WINS.md](WINS.md).
 <!-- /wins-count -->
 
 The exact claims, with every caveat and credit, are in [Full claims](#full-claims) below and in each result's own write-up.
@@ -116,7 +117,7 @@ Supporting computation for the tangent theorem: an [exact check](tan-arctan-sum/
 </details>
 
 <details>
-<summary><b>Smaller results</b> (32)</summary>
+<summary><b>Smaller results</b> (33)</summary>
 
 | Result | Claim | Status |
 | --- | --- | --- |
@@ -138,6 +139,7 @@ Supporting computation for the tangent theorem: an [exact check](tan-arctan-sum/
 | [Erdős Problem 686, least square for rows of four](erdos-686-least-square/RESULT.md) | For products of four consecutive integers, the least square N = s² > 1 that is a ratio (m+1)…(m+4)/((n+1)…(n+4)) with m ≥ n+4 is 2378² (n = 32, m = 1679). The example 2378² was found by vilc on the Erdős problems forum (thread 686, March 2026); what is new is the proof that no smaller square works. Erdős 686 remains open. | **Proved** in Lean 4 + Mathlib, standard axioms only, no `native_decide`; partial |
 | [Oxley's circuit–cocircuit intersection conjecture, k = 16, 20, 24 and infinitely many k](oxley-circuit-cocircuit/RESULT.md) | Fu's Golay-code argument (arXiv 2610.06033) extends to every doubly-even self-dual binary code with minimum distance at least 8, so Oxley's circuit–cocircuit intersection conjecture also fails at k = 16, 20, 24 (checked by computer) and, by the square-root bound for QR codes, for infinitely many k. Fu found k = 12 and the method. We found no earlier statement; we have not read the full text of Kingan and Lemos (2006). | **Certified computation**: a short proof by hand, and for each code a certificate checked by two separately written programs; **not formally verified** |
 | [Erdős Problem 313, at least eleven primary pseudoperfect numbers](erdos-313/RESULT.md) | Lean proof (no native code) that there are at least 11 primary pseudoperfect numbers, in the formal-conjectures statement of Erdős 313 (upstream proves 8, the 8th with native code). The witnesses are OEIS A054377 terms, including the 38-digit term of Martins and Wang and the 61-digit term of Martins (2026). What is new is only the kernel-checked count. Erdős 313 remains open. | **Proved** in Lean 4 + Mathlib, standard axioms only, no `native_decide`; partial |
+| [Erdős Problem 425, OEIS A400464 a(65..74)](erdos-425/RESULT.md) | A400464(65..74) = 32, 32, 33, 33, 33, 33, 34, 35, 36, 36 (largest subsets of {1..n} with distinct pairwise products; Erdős Problem 425), computed with three independent SAT/MaxSAT/CP solvers that agree. No proof certificate is recorded, so the upper bounds rest on solver agreement. Sequence by Seiichi Manyama. | **Computed**: three independent solvers agree; every lower-bound set is in the logs and checked; the upper bounds have **no proof certificate**; not a proof. |
 | [Erdős Problem 389, least k for 1 ≤ n ≤ 11](erdos-389/RESULT.md) | For each 1 ≤ n ≤ 11, the least k ≥ 1 with n(n+1)⋯(n+k−1) dividing (n+k)⋯(n+2k−1) is 1, 5, 4, 207, 206, 2475, 984, 8171, 8170, 45144, 45143. The values were computed by Bhavik Mehta (OEIS A375071). Minimality was previously in Lean only with native code for n ≥ 4 (formal-conjectures mehta_four; pedroteixeira/erdos-389-research for n up to 12). What is new is a kernel-only check. Erdős 389 remains open. | **Proved** in Lean 4 + Mathlib, standard axioms only, no `native_decide`; partial |
 | [Erdős Problem 1141, members up to one million](erdos-1141/RESULT.md) | For every n ≤ 1,000,000, n − k² is prime for every k with k² < n and gcd(n, k) = 1 exactly when n is 0 or one of the 41 terms of OEIS A214583 (Ruegg), the largest being 1722. Erdős 1141 was already settled (finitely many such n; Alexeev, Putterman, Sawhney, Sellke and Valiant, proved in Lean by Oriike and in plby/lean-proofs), and OEIS reports no further terms below 10^10. What is new is only the exact list checked by the Lean kernel up to one million. | **Proved** in Lean 4 + Mathlib, standard axioms only, no `native_decide`; a finite range |
 | [Erdős Problem 1148, exceptions up to one million](erdos-1148/RESULT.md) | For every n ≤ 1,000,000, n can be written as x² + y² − z² with x², y², z² ≤ n unless n is one of the 77 numbers of OEIS A390380, the largest being 6563. Chojecki proved that every large n can be written this way (arXiv:2603.18087), and plby/lean-proofs formalised that, with an unstated bound. What is new is the exact list checked by the Lean kernel up to one million. | **Proved** in Lean 4 + Mathlib, standard axioms only, no `native_decide`; a finite range |
@@ -180,7 +182,7 @@ Each cell is tokens processed, with the output tokens (written by the model, rea
 | Erdős 261(ii), n ≤ 10^6 | **17.5M** (95k out) | 15.3M (69k out) | 2.1M (21k out) | 0.1M (5k out) | not used |
 | Erdős 686, rows of four | **6.8M** (36k out) | 6.6M (36k out) | 0.2M (1k out) | not used | not used |
 | Erdős 686 and 677 search bounds | **13.0M** (87k out) | 10.9M (70k out) | 2.1M (16k out) | <0.1M (1k out) | not used |
-| Erdős 938, 137 (k = 4, 5), 931 and 913 | **41.2M** (199k out) | 35.1M (144k out) | 6.0M (50k out) | 0.1M (5k out) | not used |
+| Erdős 938, 137 (k = 4, 5), 931, 913 and 425 | **43.6M** (208k out) | 37.5M (152k out) | 6.0M (50k out) | 0.1M (5k out) | not used |
 | Erdős 686 least square, 1056 (k ≤ 16), 340, 1148, 1141, 389 and 313 | **83.6M** (355k out) | 79.5M (316k out) | 4.0M (34k out) | 0.1M (5k out) | not used |
 
 One session found A226472, A073614, A392801/A262783 and A224241 and also worked on other problems that gave no result here, so that figure is shared and covers the whole session. The same holds for the Sun row, whose session also tested other OEIS claims, and the A263546/A263076/A153022 row, whose session also scanned other entries with no result here (see [TOKENS.md](TOKENS.md)).
@@ -239,6 +241,7 @@ erdos-686-677/         write-up, three search programs with controls, and logs (
 erdos-938/             write-up, two enumerations, a separate per-progression check, a brute force, and logs (no Lean)
 erdos-137/             write-up, three search programs, a brute force, the certificate generator and checker, and logs (no Lean)
 erdos-931/             write-up, three search programs, a Python check, and logs (no Lean)
+erdos-425/             write-up, three solver programs, a standard-library log check, and logs (no Lean)
 erdos-913/             write-up, the full list of terms to 10^16, two programs, a brute force, a sample check, the certificate to 10^14 with its checker, and the OEIS b-file (no Lean)
 VibesCodeMath/Erdos686LeastSquare/   Challenge, Solution, Verify for the 2378² result
 erdos-686-least-square/  write-up and the Python checks
