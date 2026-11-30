@@ -1,16 +1,17 @@
 # Every result, by date
 
-**32 results** so far: 7 proof, 7 partial, 2 certified computation, 14 computation, 2 search bound.
+**33 results** so far: 8 proof, 7 partial, 2 certified computation, 14 computation, 2 search bound.
 
-By field: Mathematics 32.
+By field: Mathematics 33.
 
 Each line links to the folder with the code, the logs and the write-up. The labels mean the same as on the [front page](README.md#how-to-read-the-labels). Token figures are measured, from [TOKENS.md](TOKENS.md); "shared" means one figure covers several lines. Where a line has an *Idea*, it is the key step in one sentence; a *Speed-up* appears only where it was measured against a plain method that gave the same answers. The same list, for programs and websites, is in [wins/wins.json](wins/wins.json).
 
-## 2026-11-30 (1)
+## 2026-11-30 (2)
 
 | Result | Field | What is new | Kind | Tokens |
 | --- | --- | --- | --- | --- |
-| [Erdős 1148, exceptions to one million](erdos-1148/RESULT.md) | Mathematics | Every n up to one million is x² + y² − z² with x², y², z² ≤ n except the 77 numbers of OEIS A390380, now checked by the Lean kernel; the large-n theorem was already known.<br>*Checked by:* Lean kernel, standard axioms only.<br>*Idea:* Store sets of numbers as bits of one number, so sums and differences of squares become ORs of shifts and each block of the range is one AND. | ✅ Proof | 48.0M shared |
+| [Erdős 1148, exceptions to one million](erdos-1148/RESULT.md) | Mathematics | Every n up to one million is x² + y² − z² with x², y², z² ≤ n except the 77 numbers of OEIS A390380, now checked by the Lean kernel; the large-n theorem was already known.<br>*Checked by:* Lean kernel, standard axioms only.<br>*Idea:* Store sets of numbers as bits of one number, so sums and differences of squares become ORs of shifts and each block of the range is one AND. | ✅ Proof | 53.2M shared |
+| [Erdős 1141, members to one million](erdos-1141/RESULT.md) | Mathematics | For every n up to one million, n − k² is prime for all k coprime to n with k² < n exactly when n is 0 or one of the 41 terms of OEIS A214583, now checked by the Lean kernel; finiteness was already known.<br>*Checked by:* Lean kernel, standard axioms only.<br>*Idea:* Taking k = 1 rules out every odd n and every n ≡ 4 (mod 6) by divisibility by 2 or 3, so the kernel searches only a third of the range, and one gcd with 2·3·…·47 finds a factor for almost all of it. | ✅ Proof | 53.2M shared |
 
 ## 2026-11-29 (8)
 
@@ -21,9 +22,9 @@ Each line links to the folder with the code, the logs and the write-up. The labe
 | [Erdős 137, k = 4 and 5](erdos-137/RESULT.md) | Mathematics | No product of 4 or 5 consecutive positive integers with largest factor at most 10^18 is powerful.<br>*Checked by:* A witness certificate passes a separate checker that shares no code with the searches; two separately written searches also agree up to 10^18.<br>*Idea:* A prime from 5 up divides at most one of five consecutive numbers, so every member must be powerful apart from its 2s and 3s, and up to 10^18 the only run of four such numbers is 1, 2, 3, 4. | 🧾 Certified computation | 41.2M shared |
 | [Erdős 931](erdos-931/RESULT.md) | Mathematics | For runs of length 3 to 12 with n1 ≤ 10^7 and n2 ≤ 1.1·10^8, exactly 257 pairs of runs have products with the same prime factors.<br>*Checked by:* Two separately written programs, and a third variant, give the same 257 pairs.<br>*Idea:* Every prime of the second run must divide the first run, so the second run consists of smooth numbers and a hash of the prime set filters candidates quickly. | 🔢 Computation | 41.2M shared |
 | [Erdős 913 / OEIS A359747](erdos-913/RESULT.md) | Mathematics | Every term of A359747 up to 10^16, 2,099,547 in all, where the longest list we found had 1,149.<br>*Checked by:* Up to 10^14 a witness certificate passes a separate checker; up to 10^16 two separately written programs give identical lists; the first 1000 terms equal the OEIS b-file.<br>*Idea:* At most one prime of n(n+1) can appear just once, so n or n + 1 is powerful, and only neighbours of powerful numbers need testing. | 🔢 Computation | 41.2M shared |
-| [Erdős 686, least square for rows of four](erdos-686-least-square/RESULT.md) | Mathematics | For rows of four, 2378² is proved to be the smallest square that is a ratio of two such rows; the example itself was found earlier by vilc.<br>*Checked by:* Lean kernel, standard axioms only.<br>*Idea:* A row of four is a square minus one, so the equation factors and leaves at most 48 values of n for each s, which the kernel checks one by one. | 🧩 Partial | 48.0M shared |
-| [Erdős 1056, k up to 13](erdos-1056/RESULT.md) | Mathematics | The formal-conjectures statement of Erdős 1056 is proved in Lean for k = 13, using the known witness prime 2374649; k ≤ 12 was already in Lean.<br>*Checked by:* Lean kernel, standard axioms only.<br>*Idea:* An interval product is 1 mod p exactly when two factorials share a residue, and 2374649 has one residue of j! repeated 14 times. | 🧩 Partial | 48.0M shared |
-| [Erdős 340, greedy Sidon data](erdos-340-greedy-sidon/RESULT.md) | Mathematics | The first 128 terms of the greedy Sidon sequence and every difference up to 165 are checked in Lean without native code; the data themselves were known.<br>*Checked by:* Lean kernel, standard axioms only.<br>*Idea:* Store a set and its sums as the bits of one number, so each greedy step is a single AND. | ✅ Proof | 48.0M shared |
+| [Erdős 686, least square for rows of four](erdos-686-least-square/RESULT.md) | Mathematics | For rows of four, 2378² is proved to be the smallest square that is a ratio of two such rows; the example itself was found earlier by vilc.<br>*Checked by:* Lean kernel, standard axioms only.<br>*Idea:* A row of four is a square minus one, so the equation factors and leaves at most 48 values of n for each s, which the kernel checks one by one. | 🧩 Partial | 53.2M shared |
+| [Erdős 1056, k up to 13](erdos-1056/RESULT.md) | Mathematics | The formal-conjectures statement of Erdős 1056 is proved in Lean for k = 13, using the known witness prime 2374649; k ≤ 12 was already in Lean.<br>*Checked by:* Lean kernel, standard axioms only.<br>*Idea:* An interval product is 1 mod p exactly when two factorials share a residue, and 2374649 has one residue of j! repeated 14 times. | 🧩 Partial | 53.2M shared |
+| [Erdős 340, greedy Sidon data](erdos-340-greedy-sidon/RESULT.md) | Mathematics | The first 128 terms of the greedy Sidon sequence and every difference up to 165 are checked in Lean without native code; the data themselves were known.<br>*Checked by:* Lean kernel, standard axioms only.<br>*Idea:* Store a set and its sums as the bits of one number, so each greedy step is a single AND. | ✅ Proof | 53.2M shared |
 
 ## 2026-11-28 (5)
 

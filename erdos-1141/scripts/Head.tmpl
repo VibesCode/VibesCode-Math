@@ -1,0 +1,200 @@
+import Mathlib
+import FormalConjectures.ErdosProblems.«1141»
+
+namespace S1141
+
+def ps : List ℕ := {ps}
+def P : ℕ := {P}
+
+def comp (r : ℕ) : Bool :=
+  Nat.blt r 2 || (Nat.blt 1 (Nat.gcd r P) && (Nat.blt (Nat.gcd r P) r ||
+    ps.any (fun p => Nat.ble 2 p && Nat.beq (r % p) 0 && Nat.blt p r)))
+
+lemma comp_spec {r : ℕ} (h : comp r = true) : ¬ r.Prime := by
+  intro hp
+  simp only [comp, Bool.or_eq_true, Bool.and_eq_true, Nat.blt_eq, Nat.ble_eq, Nat.beq_eq,
+    List.any_eq_true] at h
+  rcases h with h | ⟨h1, h2 | ⟨p, -, ⟨h2, h3⟩, h4⟩⟩
+  · exact absurd hp.two_le (by omega)
+  · rcases (Nat.dvd_prime hp).mp (Nat.gcd_dvd_left r P) with h | h <;> omega
+  · rcases (Nat.dvd_prime hp).mp (Nat.dvd_of_mod_eq_zero h3) with h | h <;> omega
+
+def wit (n : ℕ) : ℕ → ℕ → Bool
+  | _, 0 => false
+  | k, f + 1 => (Nat.blt (k * k) n && Nat.beq (Nat.gcd n k) 1 && comp (n - k * k)) || wit n (k + 1) f
+
+lemma wit_spec (n : ℕ) : ∀ f k, wit n k f = true → ¬ Erdos1141.Erdos1141Prop n := by
+  intro f
+  induction f with
+  | zero => intro k h; simp [wit] at h
+  | succ f ih =>
+    intro k h
+    simp only [wit, Bool.or_eq_true, Bool.and_eq_true, Nat.blt_eq, Nat.beq_eq] at h
+    rcases h with ⟨⟨h1, h2⟩, h3⟩ | h
+    · intro hP
+      have hp := hP k (by rw [pow_two]; exact h1) h2
+      rw [pow_two] at hp
+      exact comp_spec h3 hp
+    · exact ih _ h
+
+def hardOK (t : ℕ × ℕ × ℕ) : Bool :=
+  decide (t.2.1 * t.2.1 < t.1) && Nat.gcd t.1 t.2.1 == 1 && decide (2 ≤ t.2.2) &&
+    decide (t.2.2 < t.1 - t.2.1 * t.2.1) && (t.1 - t.2.1 * t.2.1) % t.2.2 == 0
+
+lemma hardOK_spec {t : ℕ × ℕ × ℕ} (h : hardOK t = true) : ¬ Erdos1141.Erdos1141Prop t.1 := by
+  intro hP
+  simp only [hardOK, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq] at h
+  obtain ⟨⟨⟨⟨h1, h2⟩, h3⟩, h4⟩, h5⟩ := h
+  have hp := hP t.2.1 (by rw [pow_two]; exact h1) h2
+  rw [pow_two] at hp
+  rcases (Nat.dvd_prime hp).mp (Nat.dvd_of_mod_eq_zero h5) with h | h <;> omega
+
+def M : List ℕ := {M}
+def H : List (ℕ × ℕ × ℕ) := [{", ".join(f"({a}, {b}, {c})" for a,b,c in H)}]
+
+def other (n : ℕ) : Bool := decide (n ∈ M) || H.any (fun t => t.1 == n && hardOK t)
+
+lemma other_spec {n : ℕ} (h : other n = true) : n ∈ M ∨ ¬ Erdos1141.Erdos1141Prop n := by
+  simp only [other, Bool.or_eq_true, decide_eq_true_eq, List.any_eq_true, Bool.and_eq_true, beq_iff_eq] at h
+  rcases h with h | ⟨t, -, h1, h2⟩
+  · exact Or.inl h
+  · right; rw [← h1]; exact hardOK_spec h2
+
+def rng : ℕ → ℕ → Bool
+  | _, 0 => true
+  | lo, c + 1 => (wit lo 0 {FUEL} || other lo) && rng (lo + 1) c
+
+lemma rng_spec : ∀ c lo, rng lo c = true → ∀ n, lo ≤ n → n < lo + c →
+    n ∈ M ∨ ¬ Erdos1141.Erdos1141Prop n := by
+  intro c
+  induction c with
+  | zero => intro lo _ n h1 h2; omega
+  | succ c ih =>
+    intro lo h n h1 h2
+    simp only [rng, Bool.and_eq_true, Bool.or_eq_true] at h
+    rcases Nat.eq_or_lt_of_le h1 with rfl | h1
+    · rcases h.1 with h | h
+      · exact Or.inr (wit_spec _ _ _ h)
+      · exact other_spec h
+    · exact ih _ h.2 n h1 (by omega)
+
+/-- trial division, valid for p < 43 * 43 -/
+def isPr (p : ℕ) : Bool :=
+  decide (2 ≤ p) && decide (p < 1849) &&
+    (List.range 43).all (fun d => decide (d < 2) || decide (p < d * d) || p % d != 0)
+
+lemma isPr_spec {p : ℕ} (h : isPr p = true) : p.Prime := by
+  simp only [isPr, Bool.and_eq_true, decide_eq_true_eq, List.all_eq_true, List.mem_range,
+    Bool.or_eq_true, bne_iff_ne, ne_eq] at h
+  obtain ⟨⟨h1, h2⟩, h3⟩ := h
+  rw [Nat.prime_def_le_sqrt]
+  refine ⟨h1, fun m hm hms hdvd => ?_⟩
+  have hmm : m * m ≤ p := Nat.le_sqrt.mp hms
+  have hm43 : m < 43 := by
+    by_contra hh; push Not at hh
+    have : 43 * 43 ≤ m * m := Nat.mul_le_mul hh hh
+    omega
+  rcases h3 m hm43 with (h | h) | h
+  · omega
+  · omega
+  · exact h (Nat.mod_eq_zero_of_dvd hdvd)
+
+def memK (m : ℕ) : ℕ → ℕ → Bool
+  | _, 0 => true
+  | k, f + 1 => (decide (m ≤ k * k) || Nat.gcd m k != 1 || isPr (m - k * k)) && memK m (k + 1) f
+
+lemma memK_spec (m : ℕ) : ∀ f k, memK m k f = true → ∀ j, k ≤ j → j < k + f →
+    j * j < m → Nat.gcd m j = 1 → (m - j * j).Prime := by
+  intro f
+  induction f with
+  | zero => intro k _ j h1 h2; omega
+  | succ f ih =>
+    intro k h j h1 h2 h3 h4
+    simp only [memK, Bool.and_eq_true, Bool.or_eq_true, decide_eq_true_eq, bne_iff_ne, ne_eq] at h
+    rcases Nat.eq_or_lt_of_le h1 with rfl | h1
+    · rcases h.1 with (h | h) | h
+      · omega
+      · exact absurd h4 h
+      · exact isPr_spec h
+    · exact ih _ h.2 j h1 (by omega) h3 h4
+
+lemma memOK {m : ℕ} (hm : m ≤ 1849) (h : memK m 0 43 = true) : Erdos1141.Erdos1141Prop m := by
+  intro k hk hc
+  have hk43 : k < 43 := by
+    by_contra hh; push Not at hh
+    have : 43 * 43 ≤ k * k := Nat.mul_le_mul hh hh
+    rw [pow_two] at hk; omega
+  rw [pow_two] at hk ⊢
+  exact memK_spec m 43 0 h k (Nat.zero_le _) (by omega) hk hc
+
+def allMem : List ℕ → Bool
+  | [] => true
+  | m :: l => decide (m ≤ 1849) && memK m 0 43 && allMem l
+
+lemma allMem_spec : ∀ l, allMem l = true → ∀ m ∈ l, Erdos1141.Erdos1141Prop m := by
+  intro l
+  induction l with
+  | nil => intro _ m hm; simp at hm
+  | cons a l ih =>
+    intro h m hm
+    simp only [allMem, Bool.and_eq_true, decide_eq_true_eq] at h
+    rcases List.mem_cons.mp hm with rfl | hm
+    · exact memOK h.1.1 h.1.2
+    · exact ih h.2 m hm
+theorem mem_ok : allMem M = true := by decide +kernel
+
+def rng6 : ℕ → ℕ → Bool
+  | _, 0 => true
+  | m, c + 1 => (wit (6 * m) 0 FUEL || other (6 * m)) && (wit (6 * m + 2) 0 FUEL || other (6 * m + 2)) &&
+      rng6 (m + 1) c
+
+lemma good_of {n : ℕ} (h : (wit n 0 FUEL || other n) = true) : n ∈ M ∨ ¬ Erdos1141.Erdos1141Prop n := by
+  rcases Bool.or_eq_true _ _ |>.mp h with h | h
+  · exact Or.inr (wit_spec _ _ _ h)
+  · exact other_spec h
+
+lemma rng6_spec : ∀ c m, rng6 m c = true → ∀ j, m ≤ j → j < m + c →
+    (6 * j ∈ M ∨ ¬ Erdos1141.Erdos1141Prop (6 * j)) ∧
+      (6 * j + 2 ∈ M ∨ ¬ Erdos1141.Erdos1141Prop (6 * j + 2)) := by
+  intro c
+  induction c with
+  | zero => intro m _ j h1 h2; omega
+  | succ c ih =>
+    intro m h j h1 h2
+    simp only [rng6, Bool.and_eq_true] at h
+    rcases Nat.eq_or_lt_of_le h1 with rfl | h1
+    · exact ⟨good_of h.1.1, good_of h.1.2⟩
+    · exact ih _ h.2 j h1 (by omega)
+
+/-- k = 1: n − 1 has a factor q ≥ 2 below it. -/
+lemma not_prop_k1 {n q : ℕ} (hq : 2 ≤ q) (hd : q ∣ n - 1) (hlt : q < n - 1) :
+    ¬ Erdos1141.Erdos1141Prop n := by
+  intro hP
+  have hp := hP 1 (by omega) (Nat.coprime_one_right n)
+  rw [one_pow] at hp
+  rcases (Nat.dvd_prime hp).mp hd with h | h <;> omega
+
+theorem good_all (N C : ℕ) (hC : 0 < C) (hch : ∀ i < N, rng6 (i * C) C = true) (hs : rng 0 12 = true) :
+    ∀ n, n < 6 * (N * C) → n ∈ M ∨ ¬ Erdos1141.Erdos1141Prop n := by
+  intro n hn
+  by_cases h12 : n < 12
+  · exact rng_spec 12 0 hs n (Nat.zero_le _) (by omega)
+  have hj : n / 6 / C < N := by
+    rw [Nat.div_div_eq_div_mul, Nat.div_lt_iff_lt_mul (by positivity)]
+    calc n < 6 * (N * C) := hn
+      _ = N * (6 * C) := by ring
+  have hlo : n / 6 / C * C ≤ n / 6 := Nat.div_mul_le_self _ _
+  have hhi : n / 6 < n / 6 / C * C + C := by
+    have := Nat.lt_div_mul_add (a := n / 6) hC; linarith
+  have key := rng6_spec C _ (hch _ hj) (n / 6) hlo hhi
+  have hmod : n % 6 < 6 := Nat.mod_lt _ (by norm_num)
+  have e : n = 6 * (n / 6) + n % 6 := (Nat.div_add_mod n 6).symm
+  interval_cases hr : n % 6
+  · rw [e, Nat.add_zero]; exact key.1
+  · exact Or.inr (not_prop_k1 (q := 2) le_rfl (by omega) (by omega))
+  · rw [e]; exact key.2
+  · exact Or.inr (not_prop_k1 (q := 2) le_rfl (by omega) (by omega))
+  · exact Or.inr (not_prop_k1 (q := 3) (by norm_num) (by omega) (by omega))
+  · exact Or.inr (not_prop_k1 (q := 2) le_rfl (by omega) (by omega))
+
+theorem small : rng 0 12 = true := by decide +kernel
