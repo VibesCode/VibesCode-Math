@@ -28,7 +28,7 @@ Figures come from the usage records of the Claude sessions that worked on each r
 | Erdős 686, rows of four | 6.8M | 36k | Opus 5.5 6.6M (36k out); Sonnet 5.5 0.2M (1k out) | whole working session; read 2026-11-29 at 15:09 UTC |
 | Erdős 686 and 677 search bounds | 13.0M | 87k | Opus 5.5 10.9M (70k out); Sonnet 5.5 2.1M (16k out); Haiku 5.5 <0.1M (1k out) | whole working session, which may include other work; read 2026-11-28 at 19:21 UTC |
 | Erdős 938, 137 (k = 4, 5), 931 and 913 | 41.2M | 199k | Opus 5.5 35.1M (144k out); Sonnet 5.5 6.0M (50k out); Haiku 5.5 0.1M (5k out) | one session found all four, made the 137 and 913 certificates, and also worked on other problems; whole session up to the time of reading; read 2026-11-30 at 00:50 UTC (latest result 2026-11-29 23:32 UTC) |
-| Erdős 686 least square, 1056 (k ≤ 13), 340, 1148, 1141, 389 and 313 | 76.2M | 322k | Opus 5.5 72.1M (283k out); Sonnet 5.5 4.0M (34k out); Haiku 5.5 0.1M (5k out) | one session proved all seven and also worked on other problems; whole session up to the time of reading; read 2026-11-30 at 03:35 UTC (latest result 2026-11-30 03:25 UTC) |
+| Erdős 686 least square, 1056 (k ≤ 16), 340, 1148, 1141, 389 and 313 | 83.6M | 355k | Opus 5.5 79.5M (316k out); Sonnet 5.5 4.0M (34k out); Haiku 5.5 0.1M (5k out) | one session proved all seven (1056 in two steps) and also worked on other problems; whole session up to the time of reading; read 2026-11-30 at 10:05 UTC (latest result 2026-11-30 09:46 UTC) |
 
 ## Shared work, not split between results
 

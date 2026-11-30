@@ -18,3 +18,8 @@ rev = "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
 [[lean_lib]]
 name = "VibesCodeMath"
 globs = ["VibesCodeMath", "VibesCodeMath.+"]
+
+# Large kernel proofs: not in the default build. Each file needs about 10 GB of memory; see check-large.sh.
+[[lean_lib]]
+name = "VibesCodeMathLarge"
+globs = ["VibesCodeMathLarge.+"]
