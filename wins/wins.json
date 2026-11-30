@@ -1,11 +1,11 @@
 {
- "total": 34,
+ "total": 35,
  "latest": "2026-11-30",
  "by_field": {
-  "Mathematics": 34
+  "Mathematics": 35
  },
  "by_kind": {
-  "Proof": 9,
+  "Proof": 10,
   "Partial": 7,
   "Certified computation": 2,
   "Computation": 14,
@@ -15,7 +15,7 @@
   "2026-11-27": 18,
   "2026-11-28": 5,
   "2026-11-29": 8,
-  "2026-11-30": 3
+  "2026-11-30": 4
  },
  "wins": [
   {
@@ -364,7 +364,7 @@
    "link": "https://github.com/VibesCode/VibesCode-Math/blob/main/erdos-686-least-square/RESULT.md",
    "idea": "A row of four is a square minus one, so the equation factors and leaves at most 48 values of n for each s, which the kernel checks one by one.",
    "speedup": null,
-   "tokens": "65.4M shared"
+   "tokens": "76.2M shared"
   },
   {
    "date": "2026-11-29",
@@ -376,7 +376,7 @@
    "link": "https://github.com/VibesCode/VibesCode-Math/blob/main/erdos-1056/RESULT.md",
    "idea": "An interval product is 1 mod p exactly when two factorials share a residue, and 2374649 has one residue of j! repeated 14 times.",
    "speedup": null,
-   "tokens": "65.4M shared"
+   "tokens": "76.2M shared"
   },
   {
    "date": "2026-11-29",
@@ -388,7 +388,7 @@
    "link": "https://github.com/VibesCode/VibesCode-Math/blob/main/erdos-340-greedy-sidon/RESULT.md",
    "idea": "Store a set and its sums as the bits of one number, so each greedy step is a single AND.",
    "speedup": null,
-   "tokens": "65.4M shared"
+   "tokens": "76.2M shared"
   },
   {
    "date": "2026-11-30",
@@ -400,7 +400,7 @@
    "link": "https://github.com/VibesCode/VibesCode-Math/blob/main/erdos-1148/RESULT.md",
    "idea": "Store sets of numbers as bits of one number, so sums and differences of squares become ORs of shifts and each block of the range is one AND.",
    "speedup": null,
-   "tokens": "65.4M shared"
+   "tokens": "76.2M shared"
   },
   {
    "date": "2026-11-30",
@@ -412,7 +412,7 @@
    "link": "https://github.com/VibesCode/VibesCode-Math/blob/main/erdos-1141/RESULT.md",
    "idea": "Taking k = 1 rules out every odd n and every n ≡ 4 (mod 6) by divisibility by 2 or 3, so the kernel searches only a third of the range, and one gcd with 2·3·…·47 finds a factor for almost all of it.",
    "speedup": null,
-   "tokens": "65.4M shared"
+   "tokens": "76.2M shared"
   },
   {
    "date": "2026-11-30",
@@ -424,7 +424,19 @@
    "link": "https://github.com/VibesCode/VibesCode-Math/blob/main/erdos-389/RESULT.md",
    "idea": "One prime that divides the lower block more often than the upper block rules out each too-small k, and Legendre's formula counts it in a few divisions.",
    "speedup": null,
-   "tokens": "65.4M shared"
+   "tokens": "76.2M shared"
+  },
+  {
+   "date": "2026-11-30",
+   "field": "Mathematics",
+   "title": "Erdős 313, eleven primary pseudoperfect numbers",
+   "kind": "Proof",
+   "summary": "There are at least 11 primary pseudoperfect numbers, now in Lean without native code, where Lean had 8 with the 8th proved by native code; the numbers themselves are known (OEIS A054377) and Erdős 313 remains open.",
+   "checked_by": "Lean kernel, standard axioms only.",
+   "link": "https://github.com/VibesCode/VibesCode-Math/blob/main/erdos-313/RESULT.md",
+   "idea": "A Lucas certificate turns the primality of a 29-digit prime into a few modular powers, and stripping p − 1 down to 1 by the listed primes proves no factor was left out.",
+   "speedup": null,
+   "tokens": "76.2M shared"
   }
  ]
 }
