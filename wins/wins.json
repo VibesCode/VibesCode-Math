@@ -179,12 +179,12 @@
    "field": "Mathematics",
    "title": "OEIS A392801 / A262783",
    "kind": "Computation",
-   "summary": "The 14th term, past a search bound that stood since 2018.",
+   "summary": "Terms 14 to 18, the first past a search bound that stood since 2018; all terms up to x = 4.8·10^12.",
    "checked_by": "Exact closed-form check of the term; three separately written scans agree.",
    "link": "https://github.com/VibesCode/VibesCode-Math/blob/main/oeis-a392801/RESULT.md",
    "idea": "Closed Möbius formulas count and sum the squarefree numbers up to X exactly, with no sieve.",
    "speedup": null,
-   "tokens": "112.1M shared"
+   "tokens": "114.3M shared"
   },
   {
    "date": "2026-11-27",
@@ -196,7 +196,7 @@
    "link": "https://github.com/VibesCode/VibesCode-Math/blob/main/oeis-a073614/RESULT.md",
    "idea": null,
    "speedup": null,
-   "tokens": "112.1M shared"
+   "tokens": "114.3M shared"
   },
   {
    "date": "2026-11-27",
@@ -208,7 +208,7 @@
    "link": "https://github.com/VibesCode/VibesCode-Math/blob/main/oeis-a224241/RESULT.md",
    "idea": null,
    "speedup": null,
-   "tokens": "112.1M shared"
+   "tokens": "114.3M shared"
   },
   {
    "date": "2026-11-27",
@@ -220,7 +220,7 @@
    "link": "https://github.com/VibesCode/VibesCode-Math/blob/main/oeis-a226472/RESULT.md",
    "idea": null,
    "speedup": null,
-   "tokens": "112.1M shared"
+   "tokens": "114.3M shared"
   },
   {
    "date": "2026-11-27",
@@ -448,7 +448,7 @@
    "link": "https://github.com/VibesCode/VibesCode-Math/blob/main/oxley-circuit-cocircuit/RESULT.md",
    "idea": "Adding two circuits that meet in k − 2 elements gives a codeword of weight at most 4, too light to exist.",
    "speedup": null,
-   "tokens": "112.1M shared"
+   "tokens": "114.3M shared"
   }
  ]
 }
