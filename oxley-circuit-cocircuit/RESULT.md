@@ -6,7 +6,9 @@
 
 Fu's Golay-code argument (arXiv 2610.06033) extends to every doubly-even self-dual binary code with minimum distance at least 8, so Oxley's circuit–cocircuit intersection conjecture also fails at k = 16, 20, 24 (checked by computer) and, by the square-root bound for QR codes, for infinitely many k.
 
-We found no earlier statement of this. We have not read the full text of Kingan and Lemos (Graphs Combin. 22 (2006) 471–480), who used self-dual binary codes on a related question; their abstract says a stronger version of the conjecture fails for binary matroids.
+**Who did what.** Kingan and Lemos (Graphs Combin. 22 (2006) 471–480) already used self-dual binary codes in studying this conjecture. Houshan Fu found the k = 12 counterexample with the extended Golay code (2026). What is new here is the lemma below for doubly-even self-dual codes with minimum distance at least 8, the cases k = 16, 20 and 24, and the infinite family.
+
+**The 2006 paper.** We could not read the full text of Kingan and Lemos (2006), which is closed access. Its abstract, Fu's paper and Shin's two papers describe it as proving a stronger form for regular matroids and showing that the stronger form fails for binary matroids (Oxley's rank-9 example). None of them says it disproves the conjecture itself. Oxley's *Matroid Theory* (2nd ed., 2011) and Shin (2021, 2023) still treat the conjecture as open after 2006, so the paper did not refute it. We infer, but have not checked, that it does not contain the cases here.
 
 ## The lemma
 
@@ -44,9 +46,9 @@ For each code, three separately written programs check the certificate:
 
 ## Prior work and freshness
 
-- Houshan Fu, "A counterexample to the circuit-cocircuit intersection conjecture", arXiv:2610.06033 (October 2026): the k = 12 case and the method. 77ig/oxley-golay-disproof formalises k = 12 in Lean. MathWorld lists the conjecture as refuted, citing k = 12 only.
+- Houshan Fu, "A counterexample to the circuit-cocircuit intersection conjecture", arXiv:2610.06033 (October 2026): the k = 12 case, with the Golay-code argument that the lemma here extends. 77ig/oxley-golay-disproof formalises k = 12 in Lean. MathWorld lists the conjecture as refuted, citing k = 12 only.
 - Jaeho Shin, arXiv:2111.02605 and arXiv:2308.02859: the conjecture holds for k ≤ 7.
-- Kingan and Lemos (2006): see the note above.
+- Kingan and Lemos (2006): used self-dual binary codes on this conjecture; closed access, not read in full (see "The 2006 paper" above).
 - On 2026-11-30 we found no statement that the conjecture fails at any k other than 12, or for infinitely many k.
 
 Still open: k ≡ 2 (mod 4), such as 10 and 14, and odd k.
