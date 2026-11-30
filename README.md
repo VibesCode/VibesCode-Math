@@ -4,7 +4,7 @@
 
 **Open problems in number theory and combinatorics, worked on with AI and checked by machines that can't be fooled.**
 
-[![Results](https://img.shields.io/badge/results-33-2ea44f)](#results-at-a-glance)
+[![Results](https://img.shields.io/badge/results-34-2ea44f)](#results-at-a-glance)
 [![check](https://github.com/VibesCode/VibesCode-Math/actions/workflows/check.yml/badge.svg)](https://github.com/VibesCode/VibesCode-Math/actions/workflows/check.yml)
 [![Lean 4](https://img.shields.io/badge/Lean_4-v4.33.1-4051b5)](lean-toolchain)
 [![Mathlib](https://img.shields.io/badge/Mathlib-v4.33.1-4051b5)](lake-manifest.json)
@@ -62,13 +62,14 @@ Every result here comes with something you can rerun yourself: a Lean 4 proof th
 | [Erdős 931](erdos-931/RESULT.md) | The complete table, 257 pairs, of runs of consecutive integers whose products share the same primes, inside the stated bounds. | 🔢 Computed |  |
 | [Erdős 913 / OEIS A359747](erdos-913/RESULT.md) | Every term up to 10^16, 2,099,547 in all, where the longest list before had 1,149. | 🔢 Computed; 🧾 certified to 10^14 |  |
 | [Erdős 686, least square for rows of four](erdos-686-least-square/RESULT.md) | For rows of four, the smallest square ratio is 2378²: no smaller square works, now proved in Lean. | ✅ Proved (Lean), partial |  |
+| [Erdős 389, least k for n up to 11](erdos-389/RESULT.md) | The least k with n(n+1)⋯(n+k−1) dividing the next k numbers, for every n from 1 to 11, now checked in Lean without native code. | ✅ Proved (Lean), partial |  |
 | [Erdős 1141, members to one million](erdos-1141/RESULT.md) | Exactly 0 and the 41 known numbers up to a million have n − k² prime for every k coprime to n with k² < n; the full list is now checked in Lean. | ✅ Proved (Lean), finite range |  |
 | [Erdős 1148, exceptions to one million](erdos-1148/RESULT.md) | Every n up to a million is x² + y² − z² with all three squares at most n, except 77 known numbers; the exact list is now checked in Lean. | ✅ Proved (Lean), finite range |  |
 | [Erdős 1056, k up to 13](erdos-1056/RESULT.md) | The formal statement holds for every k from 2 to 13; k = 13 is new in Lean. | ✅ Proved (Lean), partial |  |
 | [Erdős 340, greedy Sidon data](erdos-340-greedy-sidon/RESULT.md) | The first 128 terms and every difference up to 165, checked in Lean without native code. | ✅ Proved (Lean), data check |  |
 
 <!-- wins-count -->
-**33 results so far**, the latest on 2026-11-30. Every one, by date, is in [WINS.md](WINS.md).
+**34 results so far**, the latest on 2026-11-30. Every one, by date, is in [WINS.md](WINS.md).
 <!-- /wins-count -->
 
 The exact claims, with every caveat and credit, are in [Full claims](#full-claims) below and in each result's own write-up.
@@ -113,7 +114,7 @@ Supporting computation for the tangent theorem: an [exact check](tan-arctan-sum/
 </details>
 
 <details>
-<summary><b>Smaller results</b> (29)</summary>
+<summary><b>Smaller results</b> (30)</summary>
 
 | Result | Claim | Status |
 | --- | --- | --- |
@@ -133,6 +134,7 @@ Supporting computation for the tangent theorem: an [exact check](tan-arctan-sum/
 | [Erdős Problem 931, runs with equal prime sets](erdos-931/RESULT.md) | For 3 ≤ k2 ≤ k1 ≤ 12, n1 ≤ 10^7 and n1 + k1 ≤ n2 ≤ 1.1·10^8, there are exactly 257 pairs of runs (n1+1..n1+k1) and (n2+1..n2+k2) whose products have the same set of prime factors. All have n1 ≤ 2649, and the largest n2 is 893,023. For (4, 3) the count of 26 agrees with a count posted on the Erdős problems forum (12 Mar 2026). Erdős 931 remains open. | **Computed**: two independent exact programs, computer-assisted; **not formally verified**; not a proof. |
 | [Erdős Problem 913, OEIS A359747 to 10^16](erdos-913/RESULT.md) | There are exactly 2,099,547 numbers n ≤ 10^16 for which all exponents in the prime factorisation of n(n+1) are distinct (OEIS A359747). The first 1000 agree with the OEIS b-file; an earlier scan to 5·10^7 (przchojecki/agentic-erdos) found 1149, as we do. Consistent with infinitely many terms; Erdős 913 remains open. | **Computed**: two independent exact programs to 10^16; **certified** to 10^14 by a witness certificate and a separate checker; **not formally verified**; not a proof. |
 | [Erdős Problem 686, least square for rows of four](erdos-686-least-square/RESULT.md) | For products of four consecutive integers, the least square N = s² > 1 that is a ratio (m+1)…(m+4)/((n+1)…(n+4)) with m ≥ n+4 is 2378² (n = 32, m = 1679). The example 2378² was found by vilc on the Erdős problems forum (thread 686, March 2026); what is new is the proof that no smaller square works. Erdős 686 remains open. | **Proved** in Lean 4 + Mathlib, standard axioms only, no `native_decide`; partial |
+| [Erdős Problem 389, least k for 1 ≤ n ≤ 11](erdos-389/RESULT.md) | For each 1 ≤ n ≤ 11, the least k ≥ 1 with n(n+1)⋯(n+k−1) dividing (n+k)⋯(n+2k−1) is 1, 5, 4, 207, 206, 2475, 984, 8171, 8170, 45144, 45143. The values were computed by Bhavik Mehta (OEIS A375071). Minimality was previously in Lean only with native code for n ≥ 4 (formal-conjectures mehta_four; pedroteixeira/erdos-389-research for n up to 12). What is new is a kernel-only check. Erdős 389 remains open. | **Proved** in Lean 4 + Mathlib, standard axioms only, no `native_decide`; partial |
 | [Erdős Problem 1141, members up to one million](erdos-1141/RESULT.md) | For every n ≤ 1,000,000, n − k² is prime for every k with k² < n and gcd(n, k) = 1 exactly when n is 0 or one of the 41 terms of OEIS A214583 (Ruegg), the largest being 1722. Erdős 1141 was already settled (finitely many such n; Alexeev, Putterman, Sawhney, Sellke and Valiant, proved in Lean by Oriike and in plby/lean-proofs), and OEIS reports no further terms below 10^10. What is new is only the exact list checked by the Lean kernel up to one million. | **Proved** in Lean 4 + Mathlib, standard axioms only, no `native_decide`; a finite range |
 | [Erdős Problem 1148, exceptions up to one million](erdos-1148/RESULT.md) | For every n ≤ 1,000,000, n can be written as x² + y² − z² with x², y², z² ≤ n unless n is one of the 77 numbers of OEIS A390380, the largest being 6563. Chojecki proved that every large n can be written this way (arXiv:2603.18087), and plby/lean-proofs formalised that, with an unstated bound. What is new is the exact list checked by the Lean kernel up to one million. | **Proved** in Lean 4 + Mathlib, standard axioms only, no `native_decide`; a finite range |
 | [Erdős Problem 1056, 2 ≤ k ≤ 13](erdos-1056/RESULT.md) | The formal-conjectures statement of Erdős 1056 for every 2 ≤ k ≤ 13, with the witness prime 2374649 from OEIS A060427 (Earls; Andersen). k ≤ 12 was already in Lean (lefttosolve2/open-math-agents); the new case is k = 13. Erdős 1056 remains open. | **Proved** in Lean 4 + Mathlib, standard axioms only, no `native_decide`; partial |
@@ -175,7 +177,7 @@ Each cell is tokens processed, with the output tokens (written by the model, rea
 | Erdős 686, rows of four | **6.8M** (36k out) | 6.6M (36k out) | 0.2M (1k out) | not used | not used |
 | Erdős 686 and 677 search bounds | **13.0M** (87k out) | 10.9M (70k out) | 2.1M (16k out) | <0.1M (1k out) | not used |
 | Erdős 938, 137 (k = 4, 5), 931 and 913 | **41.2M** (199k out) | 35.1M (144k out) | 6.0M (50k out) | 0.1M (5k out) | not used |
-| Erdős 686 least square, 1056 (k ≤ 13), 340, 1148 and 1141 | **53.2M** (220k out) | 51.5M (205k out) | 1.6M (14k out) | not used | not used |
+| Erdős 686 least square, 1056 (k ≤ 13), 340, 1148, 1141 and 389 | **65.4M** (291k out) | 61.5M (252k out) | 3.9M (33k out) | 0.1M (5k out) | not used |
 
 One session found A226472, A073614, A392801/A262783 and A224241 and also worked on other problems that gave no result here, so that figure is shared and covers the whole session. The same holds for the Sun row, whose session also tested other OEIS claims, and the A263546/A263076/A153022 row, whose session also scanned other entries with no result here (see [TOKENS.md](TOKENS.md)).
 
@@ -242,8 +244,10 @@ VibesCodeMath/Erdos340GreedySidon/   Challenge, Solution, Verify for the greedy 
 erdos-340-greedy-sidon/  write-up and the 128-term list
 VibesCodeMath/Erdos1148Exceptions/   Challenge, Solution, Verify for Erdős 1148 up to 10^6
 VibesCodeMath/Erdos1141Members/      Challenge, Solution, Verify for Erdős 1141 up to 10^6
+VibesCodeMath/Erdos389LeastK/        Challenge, Solution, Verify for Erdős 389, n from 1 to 11
 erdos-1148/            write-up, three programs, and the generators of the Lean proof
 erdos-1141/            write-up, two programs, the OEIS list, and the generator of the Lean proof
+erdos-389/             write-up, two programs, the certificate finder, and the generator of the Lean proof
 oeis-a392801/          write-up, three scan programs, the exact Möbius formula check, and logs (no Lean)
 sun-p-2x-k2y/          write-up, the k = 47 list, three search programs, exact Python checks, and logs (no Lean)
 oeis-prime-index-sums/ write-up for A263546, A263076 and A153022, the scan programs, exact Python checks, and logs (no Lean)

@@ -31,6 +31,8 @@ public import VibesCodeMath.Erdos1148Exceptions.Solution
 public import VibesCodeMath.Erdos1148Exceptions.Verify
 public import VibesCodeMath.Erdos1141Members.Solution
 public import VibesCodeMath.Erdos1141Members.Verify
+public import VibesCodeMath.Erdos389LeastK.Solution
+public import VibesCodeMath.Erdos389LeastK.Verify
 
 @[expose] public section
 
