@@ -4,7 +4,7 @@
 
 ## The result
 
-There are exactly 2,099,547 numbers n ≤ 10^16 for which all exponents in the prime factorisation of n(n+1) are distinct (OEIS A359747). The first 1000 agree with the OEIS b-file. This was found by exhaustive computation with two independent programs. It is consistent with infinitely many terms but is not a proof, and Erdős 913 remains open.
+There are exactly 2,099,547 numbers n ≤ 10^16 for which all exponents in the prime factorisation of n(n+1) are distinct (OEIS A359747). The first 1000 agree with the OEIS b-file. This was found by exhaustive computation with two independent programs; up to 10^14 it is also certified by a witness certificate and a separate checker. It is consistent with infinitely many terms but is not a proof, and Erdős 913 remains open.
 
 | Up to | Terms |
 | --- | --- |
@@ -32,6 +32,10 @@ If all exponents of n(n+1) are distinct, at most one prime can have exponent 1. 
 - The first 1000 terms equal the OEIS b-file, included as [`oeis-b359747-first-1000.txt`](oeis-b359747-first-1000.txt) (from oeis.org/A359747, CC BY-SA 4.0).
 
 `check.sh` reruns both programs to 10^10 (about 5 seconds), requires the same 7,864 terms as the start of the published list, compares the first 1000 with the b-file, and reruns the brute force to 2·10^6.
+
+## Certificate to 10^14
+
+[`certificate/c913-1e14.txt.gz`](certificate/c913-1e14.txt.gz) (47 MB, written by [`certificate/gen913.c`](certificate/gen913.c)) gives, for every n ≤ 10^14 next to a powerful number, either the full factorisation of n(n+1) with distinct exponents (a term) or two primes with equal exponents (not a term). [`certificate/chk913.c`](certificate/chk913.c) is a separate checker that shares no code with the searches. It enumerates the candidates itself, checks each factorisation by product, primality and distinct exponents, finds or rechecks the two primes for each rejection, and compares the terms with the published list. It passes: 43,327,005 candidates, 303,608 terms verified, 0 mismatches ([`certificate/chk913-1e14-output.txt`](certificate/chk913-1e14-output.txt)). To rerun: `gzip -dc certificate/c913-1e14.txt.gz > c913.txt && ./chk913 1e14 c913.txt <(gzip -dc A359747-terms-to-1e16.txt.gz)`. `check.sh` regenerates the certificate to 10^10 and runs the checker on it. Between 10^14 and 10^16 the list rests on the two programs.
 
 ## Prior work and freshness
 

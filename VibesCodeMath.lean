@@ -27,6 +27,8 @@ public import VibesCodeMath.Erdos1056UpTo13.Solution
 public import VibesCodeMath.Erdos1056UpTo13.Verify
 public import VibesCodeMath.Erdos340GreedySidon.Solution
 public import VibesCodeMath.Erdos340GreedySidon.Verify
+public import VibesCodeMath.Erdos1148Exceptions.Solution
+public import VibesCodeMath.Erdos1148Exceptions.Verify
 
 @[expose] public section
 

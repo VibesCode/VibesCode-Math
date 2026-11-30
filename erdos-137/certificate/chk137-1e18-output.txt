@@ -1,0 +1,2 @@
+X=1e18 candidates=448678561 windows=4038107042 witnesses_read=25150089 exceptions_read=1 uncovered=0 PASS
+EXIT

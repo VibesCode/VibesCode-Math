@@ -4,7 +4,7 @@
 
 ## The result
 
-No product of 4 or 5 consecutive positive integers with largest factor at most 10^18 is powerful. Up to 10^18, the only run of four consecutive integers in which every prime ≥ 5 appears at least squared is 1, 2, 3, 4. This was found by exhaustive computer search with two independent programs. It is not a proof; Erdős 137 remains open. A search for k = 3 was done by others ([twinkevangelism/erdos-137-formal-search](https://github.com/twinkevangelism/erdos-137-formal-search)).
+No product of 4 or 5 consecutive positive integers with largest factor at most 10^18 is powerful. Up to 10^18, the only run of four consecutive integers in which every prime ≥ 5 appears at least squared is 1, 2, 3, 4. This was found by exhaustive computer search with two independent programs, and it is now also certified: a witness certificate passes a separate checker that shares no code with the searches. It is not a proof; Erdős 137 remains open. A search for k = 3 was done by others ([twinkevangelism/erdos-137-formal-search](https://github.com/twinkevangelism/erdos-137-formal-search)).
 
 ## The idea
 
@@ -20,6 +20,12 @@ Up to 10^18 there is only one such run, 1, 2, 3, 4, and its product 24 = 2³·3 
 - [`scripts/b137.py`](scripts/b137.py) factors every number to a small bound and agrees on runs of length 2 to 5.
 
 `check.sh` reruns all three C/C++ programs to 10^12 (about 2 seconds) and the brute force to 10^5, and requires the same counts and runs.
+
+## Certificate
+
+[`certificate/gen137.c`](certificate/gen137.c) writes a witness certificate: for every window of 4 or 5 consecutive integers below 10^18 that contains a powerful number prime to 6, it names a member and a prime p ≥ 5 that divides it exactly once (so the product is not powerful). The one exception, 1..4, is listed and its product factored. [`certificate/chk137.c`](certificate/chk137.c) is a separate checker that shares no code with the searches. It enumerates the candidates itself, checks primes p ≤ 1000 directly, and rechecks larger stored primes by Miller–Rabin and divisibility. On the full certificate it passes: 448,678,561 candidates, 4,038,107,042 windows, 25,150,089 stored witnesses, 0 uncovered ([`certificate/chk137-1e18-output.txt`](certificate/chk137-1e18-output.txt)). It was rerun separately with the same result, and damaged certificates fail.
+
+The full certificate is 298 MB compressed, too large to keep in this repository. It regenerates with `gen137.c` (`./gen137 1e18 > c137.txt`), and its sha256 as checked is in [`certificate/c137-1e18.sha256`](certificate/c137-1e18.sha256). `check.sh` regenerates the certificate to 10^12 and runs the checker on it.
 
 ## Prior work and freshness
 

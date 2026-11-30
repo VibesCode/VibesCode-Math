@@ -1,20 +1,21 @@
 {
- "total": 31,
- "latest": "2026-11-29",
+ "total": 32,
+ "latest": "2026-11-30",
  "by_field": {
-  "Mathematics": 31
+  "Mathematics": 32
  },
  "by_kind": {
-  "Proof": 6,
+  "Proof": 7,
   "Partial": 7,
-  "Certified computation": 1,
+  "Certified computation": 2,
   "Computation": 14,
-  "Search bound": 3
+  "Search bound": 2
  },
  "by_date": {
   "2026-11-27": 18,
   "2026-11-28": 5,
-  "2026-11-29": 8
+  "2026-11-29": 8,
+  "2026-11-30": 1
  },
  "wins": [
   {
@@ -315,19 +316,19 @@
    "link": "https://github.com/VibesCode/VibesCode-Math/blob/main/erdos-938/RESULT.md",
    "idea": "Every powerful number is a²b³ in one way with b squarefree, so they can be listed directly instead of tested one by one.",
    "speedup": null,
-   "tokens": "36.1M shared"
+   "tokens": "41.2M shared"
   },
   {
    "date": "2026-11-29",
    "field": "Mathematics",
    "title": "Erdős 137, k = 4 and 5",
-   "kind": "Search bound",
+   "kind": "Certified computation",
    "summary": "No product of 4 or 5 consecutive positive integers with largest factor at most 10^18 is powerful.",
-   "checked_by": "Two separately written programs agree up to 10^18, a third up to 10^16; a search bound, not a proof.",
+   "checked_by": "A witness certificate passes a separate checker that shares no code with the searches; two separately written searches also agree up to 10^18.",
    "link": "https://github.com/VibesCode/VibesCode-Math/blob/main/erdos-137/RESULT.md",
    "idea": "A prime from 5 up divides at most one of five consecutive numbers, so every member must be powerful apart from its 2s and 3s, and up to 10^18 the only run of four such numbers is 1, 2, 3, 4.",
    "speedup": null,
-   "tokens": "36.1M shared"
+   "tokens": "41.2M shared"
   },
   {
    "date": "2026-11-29",
@@ -339,7 +340,7 @@
    "link": "https://github.com/VibesCode/VibesCode-Math/blob/main/erdos-931/RESULT.md",
    "idea": "Every prime of the second run must divide the first run, so the second run consists of smooth numbers and a hash of the prime set filters candidates quickly.",
    "speedup": null,
-   "tokens": "36.1M shared"
+   "tokens": "41.2M shared"
   },
   {
    "date": "2026-11-29",
@@ -347,11 +348,11 @@
    "title": "Erdős 913 / OEIS A359747",
    "kind": "Computation",
    "summary": "Every term of A359747 up to 10^16, 2,099,547 in all, where the longest list we found had 1,149.",
-   "checked_by": "Two separately written programs give identical lists, and the first 1000 terms equal the OEIS b-file.",
+   "checked_by": "Up to 10^14 a witness certificate passes a separate checker; up to 10^16 two separately written programs give identical lists; the first 1000 terms equal the OEIS b-file.",
    "link": "https://github.com/VibesCode/VibesCode-Math/blob/main/erdos-913/RESULT.md",
    "idea": "At most one prime of n(n+1) can appear just once, so n or n + 1 is powerful, and only neighbours of powerful numbers need testing.",
    "speedup": null,
-   "tokens": "36.1M shared"
+   "tokens": "41.2M shared"
   },
   {
    "date": "2026-11-29",
@@ -363,7 +364,7 @@
    "link": "https://github.com/VibesCode/VibesCode-Math/blob/main/erdos-686-least-square/RESULT.md",
    "idea": "A row of four is a square minus one, so the equation factors and leaves at most 48 values of n for each s, which the kernel checks one by one.",
    "speedup": null,
-   "tokens": "40.4M shared"
+   "tokens": "48.0M shared"
   },
   {
    "date": "2026-11-29",
@@ -375,7 +376,7 @@
    "link": "https://github.com/VibesCode/VibesCode-Math/blob/main/erdos-1056/RESULT.md",
    "idea": "An interval product is 1 mod p exactly when two factorials share a residue, and 2374649 has one residue of j! repeated 14 times.",
    "speedup": null,
-   "tokens": "40.4M shared"
+   "tokens": "48.0M shared"
   },
   {
    "date": "2026-11-29",
@@ -387,7 +388,19 @@
    "link": "https://github.com/VibesCode/VibesCode-Math/blob/main/erdos-340-greedy-sidon/RESULT.md",
    "idea": "Store a set and its sums as the bits of one number, so each greedy step is a single AND.",
    "speedup": null,
-   "tokens": "40.4M shared"
+   "tokens": "48.0M shared"
+  },
+  {
+   "date": "2026-11-30",
+   "field": "Mathematics",
+   "title": "Erdős 1148, exceptions to one million",
+   "kind": "Proof",
+   "summary": "Every n up to one million is x² + y² − z² with x², y², z² ≤ n except the 77 numbers of OEIS A390380, now checked by the Lean kernel; the large-n theorem was already known.",
+   "checked_by": "Lean kernel, standard axioms only.",
+   "link": "https://github.com/VibesCode/VibesCode-Math/blob/main/erdos-1148/RESULT.md",
+   "idea": "Store sets of numbers as bits of one number, so sums and differences of squares become ORs of shifts and each block of the range is one AND.",
+   "speedup": null,
+   "tokens": "48.0M shared"
   }
  ]
 }
