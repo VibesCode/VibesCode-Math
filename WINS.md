@@ -1,12 +1,12 @@
 # Every result, by date
 
-**35 results** so far: 10 proof, 7 partial, 2 certified computation, 14 computation, 2 search bound.
+**36 results** so far: 10 proof, 7 partial, 3 certified computation, 14 computation, 2 search bound.
 
-By field: Mathematics 35.
+By field: Mathematics 36.
 
 Each line links to the folder with the code, the logs and the write-up. The labels mean the same as on the [front page](README.md#how-to-read-the-labels). Token figures are measured, from [TOKENS.md](TOKENS.md); "shared" means one figure covers several lines. Where a line has an *Idea*, it is the key step in one sentence; a *Speed-up* appears only where it was measured against a plain method that gave the same answers. The same list, for programs and websites, is in [wins/wins.json](wins/wins.json).
 
-## 2026-11-30 (4)
+## 2026-11-30 (5)
 
 | Result | Field | What is new | Kind | Tokens |
 | --- | --- | --- | --- | --- |
@@ -14,6 +14,7 @@ Each line links to the folder with the code, the logs and the write-up. The labe
 | [Erdős 1141, members to one million](erdos-1141/RESULT.md) | Mathematics | For every n up to one million, n − k² is prime for all k coprime to n with k² < n exactly when n is 0 or one of the 41 terms of OEIS A214583, now checked by the Lean kernel; finiteness was already known.<br>*Checked by:* Lean kernel, standard axioms only.<br>*Idea:* Taking k = 1 rules out every odd n and every n ≡ 4 (mod 6) by divisibility by 2 or 3, so the kernel searches only a third of the range, and one gcd with 2·3·…·47 finds a factor for almost all of it. | ✅ Proof | 76.2M shared |
 | [Erdős 389, least k for n ≤ 11](erdos-389/RESULT.md) | Mathematics | The least k with n⋯(n+k−1) dividing (n+k)⋯(n+2k−1) is now checked without native code for every n from 1 to 11 (values by Mehta, OEIS A375071); Erdős 389 remains open.<br>*Checked by:* Lean kernel, standard axioms only.<br>*Idea:* One prime that divides the lower block more often than the upper block rules out each too-small k, and Legendre's formula counts it in a few divisions. | ✅ Proof | 76.2M shared |
 | [Erdős 313, eleven primary pseudoperfect numbers](erdos-313/RESULT.md) | Mathematics | There are at least 11 primary pseudoperfect numbers, now in Lean without native code, where Lean had 8 with the 8th proved by native code; the numbers themselves are known (OEIS A054377) and Erdős 313 remains open.<br>*Checked by:* Lean kernel, standard axioms only.<br>*Idea:* A Lucas certificate turns the primality of a 29-digit prime into a few modular powers, and stripping p − 1 down to 1 by the listed primes proves no factor was left out. | ✅ Proof | 76.2M shared |
+| [Oxley's circuit–cocircuit conjecture, k = 16, 20, 24](oxley-circuit-cocircuit/RESULT.md) | Mathematics | Fu's Golay-code counterexample at k = 12 extends to every doubly-even self-dual binary code with minimum distance at least 8, so the conjecture also fails at k = 16, 20, 24 and, by the square-root bound for QR codes, for infinitely many k.<br>*Checked by:* A short proof by hand, plus a certificate for each code checked by two separately written programs; a third program lists every intersection size.<br>*Idea:* Adding two circuits that meet in k − 2 elements gives a codeword of weight at most 4, too light to exist. | 🧾 Certified computation | 112.1M shared |
 
 ## 2026-11-29 (8)
 
@@ -55,10 +56,10 @@ Each line links to the folder with the code, the logs and the write-up. The labe
 | [OEIS A058627](oeis-a058627/RESULT.md) | Mathematics | The 15 known numbers with φ(n) equal to the product of their digits are all of them.<br>*Checked by:* Three separately written searches agree; not Lean-checked.<br>*Idea:* n/φ(n) stays below 8.2586 when every prime factor p has p − 1 built from 2, 3, 5 and 7, which caps n at 41 digits and makes the search finite. | 🔢 Computation | 14.5M shared |
 | [CA(179; 3, 39, 4)](covering-array-ca179/RESULT.md) | Mathematics | A covering array with 179 rows, one fewer than the best known on 2026-11-27.<br>*Checked by:* The array itself is the certificate, checked by two standalone checkers. | 🔢 Computation | 26.9M shared |
 | [CA(216; 3, 11, 5)](covering-array-ca216/RESULT.md) | Mathematics | A covering array with 216 rows, two fewer than the best we found published.<br>*Checked by:* The array itself is the certificate, checked by two standalone checkers. | 🔢 Computation | 26.9M shared |
-| [OEIS A392801 / A262783](oeis-a392801/RESULT.md) | Mathematics | The 14th term, past a search bound that stood since 2018.<br>*Checked by:* Exact closed-form check of the term; three separately written scans agree.<br>*Idea:* Closed Möbius formulas count and sum the squarefree numbers up to X exactly, with no sieve. | 🔢 Computation | 73.8M shared |
-| [OEIS A073614](oeis-a073614/RESULT.md) | Mathematics | Two new terms, a(23) and a(24), and no others up to 10^13.<br>*Checked by:* Exact check of the terms; separately written sieves agree up to 10^13. | 🔢 Computation | 73.8M shared |
-| [OEIS A224241](oeis-a224241/RESULT.md) | Mathematics | Three new terms below 1.4·10^12.<br>*Checked by:* Exact check of the terms; three separately written scans agree. | 🔢 Computation | 73.8M shared |
-| [OEIS A226472](oeis-a226472/RESULT.md) | Mathematics | Three new terms below 10^11.<br>*Checked by:* Exact check of the terms; three separately written scans agree. | 🔢 Computation | 73.8M shared |
+| [OEIS A392801 / A262783](oeis-a392801/RESULT.md) | Mathematics | The 14th term, past a search bound that stood since 2018.<br>*Checked by:* Exact closed-form check of the term; three separately written scans agree.<br>*Idea:* Closed Möbius formulas count and sum the squarefree numbers up to X exactly, with no sieve. | 🔢 Computation | 112.1M shared |
+| [OEIS A073614](oeis-a073614/RESULT.md) | Mathematics | Two new terms, a(23) and a(24), and no others up to 10^13.<br>*Checked by:* Exact check of the terms; separately written sieves agree up to 10^13. | 🔢 Computation | 112.1M shared |
+| [OEIS A224241](oeis-a224241/RESULT.md) | Mathematics | Three new terms below 1.4·10^12.<br>*Checked by:* Exact check of the terms; three separately written scans agree. | 🔢 Computation | 112.1M shared |
+| [OEIS A226472](oeis-a226472/RESULT.md) | Mathematics | Three new terms below 10^11.<br>*Checked by:* Exact check of the terms; three separately written scans agree. | 🔢 Computation | 112.1M shared |
 | [Erdős 261(ii)](erdos-261/RESULT.md) | Mathematics | The statement holds for every n up to a million.<br>*Checked by:* Separately written programs agree; a search bound, not a proof.<br>*Idea:* Each representation is a sequence of doubling steps that has to reach zero, so a search can follow the steps exactly. | 🔍 Search bound | 17.5M |
 
 *This page is generated from [wins/ledger.tsv](wins/ledger.tsv) by `python3 wins/render.py`.*

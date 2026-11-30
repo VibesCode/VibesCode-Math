@@ -1,0 +1,5 @@
+golay.txt: n=24 rank=12 self-orth=True doubly-even(gens)=True all-weights%4==0=True weights=[0, 8, 12, 16, 24] d=8 minimal witness wt 12: 0x5dfb => k=12 OK
+rm25.txt: n=32 rank=16 self-orth=True doubly-even(gens)=True all-weights%4==0=True weights=[0, 8, 12, 16, 20, 24, 32] d=8 minimal witness wt 16: 0x953f6ac0 => k=16 OK
+qr31.txt: n=32 rank=16 self-orth=True doubly-even(gens)=True all-weights%4==0=True weights=[0, 8, 12, 16, 20, 24, 32] d=8 minimal witness wt 16: 0x921d47b6 => k=16 OK
+dc40.txt: n=40 rank=20 self-orth=True doubly-even(gens)=True all-weights%4==0=True weights=[0, 8, 12, 16, 20, 24, 28, 32, 40] d=8 minimal witness wt 20: 0xf2dbd000b7 => k=20 OK
+myqr32.txt: n=32 rank=16 self-orth=True doubly-even(gens)=True all-weights%4==0=True weights=[0, 8, 12, 16, 20, 24, 32] d=8 minimal witness wt 16: 0x800bdfab => k=16 OK

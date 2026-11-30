@@ -1,0 +1,18 @@
+32 16
+ffffffff
+aaaaaaaa
+cccccccc
+f0f0f0f0
+ff00ff00
+ffff0000
+88888888
+a0a0a0a0
+aa00aa00
+aaaa0000
+c0c0c0c0
+cc00cc00
+cccc0000
+f000f000
+f0f00000
+ff000000
+0

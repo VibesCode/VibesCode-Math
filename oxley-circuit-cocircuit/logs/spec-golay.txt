@@ -1,0 +1,12 @@
+codewords by weight (all / minimal):
+  8: 759 / 759
+  12: 2576 / 2576
+  16: 759 / 0
+  24: 1 / 0
+n=24 k=12 minimal codewords 3335, orbit representatives 3335
+w1=8 w2=8 : 0 2 4 8
+w1=8 w2=12 : 2 4 6
+w1=12 w2=8 : 2 4 6
+w1=12 w2=12 : 0 4 6 8 12
+SPECTRUM: 0 2 4 6 8 12
+Oxley fails at k (k>=4 present, k-2 absent): 12

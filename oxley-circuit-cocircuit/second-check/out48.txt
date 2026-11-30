@@ -1,0 +1,2 @@
+qr47.txt: n=48 rank=24 self-orth=True doubly-even(gens)=True all-weights%4==0=True weights=[0, 12, 16, 20, 24, 28, 32, 36, 48] d=12 minimal witness wt 24: 0x84351b2753de => k=24 OK
+myqr48.txt: n=48 rank=24 self-orth=True doubly-even(gens)=True all-weights%4==0=True weights=[0, 12, 16, 20, 24, 28, 32, 36, 48] d=12 minimal witness wt 24: 0xbe69ffcf => k=24 OK

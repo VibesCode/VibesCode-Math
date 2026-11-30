@@ -1,13 +1,13 @@
 {
- "total": 35,
+ "total": 36,
  "latest": "2026-11-30",
  "by_field": {
-  "Mathematics": 35
+  "Mathematics": 36
  },
  "by_kind": {
   "Proof": 10,
   "Partial": 7,
-  "Certified computation": 2,
+  "Certified computation": 3,
   "Computation": 14,
   "Search bound": 2
  },
@@ -15,7 +15,7 @@
   "2026-11-27": 18,
   "2026-11-28": 5,
   "2026-11-29": 8,
-  "2026-11-30": 4
+  "2026-11-30": 5
  },
  "wins": [
   {
@@ -184,7 +184,7 @@
    "link": "https://github.com/VibesCode/VibesCode-Math/blob/main/oeis-a392801/RESULT.md",
    "idea": "Closed Möbius formulas count and sum the squarefree numbers up to X exactly, with no sieve.",
    "speedup": null,
-   "tokens": "73.8M shared"
+   "tokens": "112.1M shared"
   },
   {
    "date": "2026-11-27",
@@ -196,7 +196,7 @@
    "link": "https://github.com/VibesCode/VibesCode-Math/blob/main/oeis-a073614/RESULT.md",
    "idea": null,
    "speedup": null,
-   "tokens": "73.8M shared"
+   "tokens": "112.1M shared"
   },
   {
    "date": "2026-11-27",
@@ -208,7 +208,7 @@
    "link": "https://github.com/VibesCode/VibesCode-Math/blob/main/oeis-a224241/RESULT.md",
    "idea": null,
    "speedup": null,
-   "tokens": "73.8M shared"
+   "tokens": "112.1M shared"
   },
   {
    "date": "2026-11-27",
@@ -220,7 +220,7 @@
    "link": "https://github.com/VibesCode/VibesCode-Math/blob/main/oeis-a226472/RESULT.md",
    "idea": null,
    "speedup": null,
-   "tokens": "73.8M shared"
+   "tokens": "112.1M shared"
   },
   {
    "date": "2026-11-27",
@@ -437,6 +437,18 @@
    "idea": "A Lucas certificate turns the primality of a 29-digit prime into a few modular powers, and stripping p − 1 down to 1 by the listed primes proves no factor was left out.",
    "speedup": null,
    "tokens": "76.2M shared"
+  },
+  {
+   "date": "2026-11-30",
+   "field": "Mathematics",
+   "title": "Oxley's circuit–cocircuit conjecture, k = 16, 20, 24",
+   "kind": "Certified computation",
+   "summary": "Fu's Golay-code counterexample at k = 12 extends to every doubly-even self-dual binary code with minimum distance at least 8, so the conjecture also fails at k = 16, 20, 24 and, by the square-root bound for QR codes, for infinitely many k.",
+   "checked_by": "A short proof by hand, plus a certificate for each code checked by two separately written programs; a third program lists every intersection size.",
+   "link": "https://github.com/VibesCode/VibesCode-Math/blob/main/oxley-circuit-cocircuit/RESULT.md",
+   "idea": "Adding two circuits that meet in k − 2 elements gives a codeword of weight at most 4, too light to exist.",
+   "speedup": null,
+   "tokens": "112.1M shared"
   }
  ]
 }

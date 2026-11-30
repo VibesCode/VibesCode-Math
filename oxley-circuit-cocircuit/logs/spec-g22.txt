@@ -1,0 +1,20 @@
+codewords by weight (all / minimal):
+  6: 77 / 77
+  8: 330 / 330
+  10: 616 / 616
+  12: 616 / 0
+  14: 330 / 0
+  16: 77 / 0
+  22: 1 / 0
+n=22 k=11 minimal codewords 1023, orbit representatives 1023
+w1=6 w2=6 : 0 2 6
+w1=6 w2=8 : 0 2 4
+w1=6 w2=10 : 0 2 4
+w1=8 w2=6 : 0 2 4
+w1=8 w2=8 : 0 2 4 8
+w1=8 w2=10 : 2 4 6
+w1=10 w2=6 : 0 2 4
+w1=10 w2=8 : 2 4 6
+w1=10 w2=10 : 2 4 6 10
+SPECTRUM: 0 2 4 6 8 10
+Oxley fails at k (k>=4 present, k-2 absent):
