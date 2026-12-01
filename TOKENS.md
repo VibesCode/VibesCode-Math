@@ -1,6 +1,6 @@
 # What each result cost to find
 
-Figures come from the usage records of the Claude sessions that worked on each result, read on 2026-11-27 at about 08:15 UTC. They are measured, not estimated.
+Figures come from the usage records of the Claude sessions that worked on each result. They are measured, not estimated. The first figures were read on 2026-11-27 at about 08:15 UTC; a row is read again when a result is added to it, and the time of each later reading is given in the row.
 
 - **Tokens processed** counts every token the models read or wrote. Most of it is the working context, which is read again at each step (and mostly served from cache). **Output tokens** are the tokens the models wrote, reasoning included.
 - Each figure covers the whole working session or sessions for that result. That includes dead ends, failed attempts, literature and novelty checks, and the Lean and program work.
@@ -32,11 +32,11 @@ Figures come from the usage records of the Claude sessions that worked on each r
 
 ## Shared work, not split between results
 
-| Shared work | Total processed | Output | By model: processed (output) |
-| --- | --- | --- | --- |
-| Independent rechecking of every result | 90.0M | 400k | Opus 5.5 85.0M (272k out); Sonnet 5.5 4.4M (60k out); Haiku 5.5 0.6M (67k out) |
-| Searching for and screening problems (three sessions) | 145.7M | 1,598k | Opus 5.5 66.9M (251k out); Sonnet 5.5 68.0M (575k out); Haiku 5.5 10.7M (772k out) |
-| Preparing and checking this repository | 84.0M | 254k | Opus 5.5 82.7M (232k out); Sonnet 5.5 1.3M (8k out); Haiku 5.5 0.1M (14k out) |
+| Shared work | Total processed | Output | By model: processed (output) | Read |
+| --- | --- | --- | --- | --- |
+| Independent rechecking of every result | 208.0M | 1,069k | Opus 5.5 186.6M (597k out); Sonnet 5.5 19.9M (231k out); Haiku 5.5 1.5M (240k out) | whole session, 2026-12-01 at 01:32 UTC; includes rechecks of results that did not pass |
+| Searching for and screening problems (three sessions) | 145.7M | 1,598k | Opus 5.5 66.9M (251k out); Sonnet 5.5 68.0M (575k out); Haiku 5.5 10.7M (772k out) | 2026-11-27 at 08:15 UTC; later screening was done inside the sessions listed per result |
+| Preparing and checking this repository | 255.8M | 877k | Opus 5.5 240.1M (671k out); Sonnet 5.5 15.0M (104k out); Haiku 5.5 0.7M (102k out) | whole session, 2026-11-30 at 16:35 UTC; includes the publish-time novelty checks and rebuilding every proof before each push |
 
 Coordinating the work across sessions also used tokens (Claude Mythos 5.2). Its usage record was not kept in full, so it is **not recorded** here.
 
